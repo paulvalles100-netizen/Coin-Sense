@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Coin Sense: what a gold or silver coin is really worth</title>
+<meta name="description" content="A plain-language beginner's coin catalog and guide to melt value, dealer premiums and collector value for gold and silver coins. Everything you type stays in your browser.">
+<style>
+  /* =================== THEME =================== */
+  /* Soft dark theme is the default; [data-theme="light"] is the warm light mode.
+     Text/background pairs chosen for WCAG AA (4.5:1+) in both modes. */
+  :root, [data-theme="dark"] {
+    --bg: #14131a;
+    --bg-2: #1a1820;
+    --card: #1f1d25;
+    --card-2: #27242e;
+    --input: #17161c;
+    --text: #f4efe6;
+    --muted: #bab2a5;          /* ≈7.5:1 on --card */
+    --border: rgba(255, 238, 214, .10);
+    --border-strong: rgba(255, 238, 214, .20);
+    --gold: #ecc872;           /* text-safe gold on dark */
+    --gold-strong: #e2b553;    /* button background (dark ink on top) */
+    --gold-ink: #1c150a;
+    --gold-soft: rgba(236, 200, 114, .15);
+    --gold-fill: #d9a93a;
+    --silver: #cfd6df;
+    --silver-soft: rgba(207, 214, 223, .12);
+    --silver-fill: #a9b0ba;
+    --collector-fill: #7b5aa8;
+    --error: #ff9b8f;
+    --error-bg: rgba(255, 120, 100, .12);
+    --ok: #8fd6a3;
+    --ok-bg: rgba(110, 200, 140, .12);
+    --stale: #e8a39a;
+    --focus: #8fb8ff;
+    --glow-gold: rgba(232, 180, 80, .20);
+    --glow-silver: rgba(170, 190, 220, .13);
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.25);
+    --shadow-lift: 0 2px 6px rgba(0,0,0,.35), 0 22px 48px rgba(0,0,0,.40);
+    --header-bg: rgba(20, 19, 26, .74);
+    --radius: 22px;
+    --radius-sm: 14px;
+    --nav-h: 64px;
+    --maxw: 1200px;
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --bg: #faf6ef;
+    --bg-2: #f4ede2;
+    --card: #fffdf9;
+    --card-2: #f6efe4;
+    --input: #ffffff;
+    --text: #2a241f;
+    --muted: #5b5148;
+    --border: rgba(80, 55, 20, .13);
+    --border-strong: rgba(80, 55, 20, .26);
+    --gold: #7d5a0b;
+    --gold-strong: #8a6414;
+    --gold-ink: #ffffff;
+    --gold-soft: #f4e3b5;
+    --gold-fill: #d9a93a;
+    --silver: #4d5560;
+    --silver-soft: #e7e9ed;
+    --silver-fill: #a9b0ba;
+    --collector-fill: #6b4c96;
+    --error: #a3241b;
+    --error-bg: #fbe9e7;
+    --ok: #256b3a;
+    --ok-bg: #e5f3e8;
+    --stale: #9b3b32;
+    --focus: #1f5fbf;
+    --glow-gold: rgba(217, 169, 58, .26);
+    --glow-silver: rgba(130, 145, 170, .16);
+    --shadow: 0 1px 2px rgba(60,40,10,.06), 0 10px 28px rgba(60,40,10,.08);
+    --shadow-lift: 0 2px 6px rgba(60,40,10,.08), 0 20px 44px rgba(60,40,10,.15);
+    --header-bg: rgba(250, 246, 239, .80);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+  body {
+    margin: 0; color: var(--text);
+    background:
+      radial-gradient(1100px 620px at 12% -8%, var(--glow-gold), transparent 62%),
+      radial-gradient(900px 520px at 100% 2%, var(--glow-silver), transparent 60%),
+      var(--bg);
+    background-repeat: no-repeat;
+    font: 17px/1.6 ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--gold); text-underline-offset: 3px; }
+  h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.012em; }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); font-weight: 780; margin: 0 0 .6rem; }
+  h3 { font-size: 1.18rem; font-weight: 700; margin: 1.25rem 0 .45rem; }
+  p { margin: .5rem 0 .9rem; }
+  code { background: var(--card-2); padding: .05rem .35rem; border-radius: 6px; font-size: .9em; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 10px; }
+  .skip-link { position: absolute; left: -9999px; top: 0; background: var(--card); color: var(--text); padding: .6rem 1rem; z-index: 100; border-radius: 999px; }
+  .skip-link:focus { left: .75rem; top: .75rem; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  /* =================== HEADER / NAV =================== */
+  .site-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: saturate(1.5) blur(16px); backdrop-filter: saturate(1.5) blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { max-width: var(--maxw); margin: 0 auto; display: flex; align-items: center; gap: .5rem; padding: 0 1rem; min-height: var(--nav-h); flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; color: var(--text); text-decoration: none; margin-right: auto; border-radius: 999px; padding: .2rem .4rem .2rem .1rem; }
+  .brand svg { filter: drop-shadow(0 0 10px var(--glow-gold)); }
+  .nav-toggle { display: inline-flex; }
+  .nav-links { list-style: none; margin: 0; padding: .25rem 0 1rem; display: none; width: 100%; flex-direction: column; gap: .2rem; order: 5; }
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: .75rem 1rem; text-decoration: none; color: var(--text); border-radius: 999px; font-weight: 600; }
+  .nav-links a:hover { background: var(--gold-soft); }
+  .icon-btn { width: 44px; height: 44px; padding: 0 !important; border-radius: 50% !important; }
+  #theme-toggle .i-sun { display: none; }
+  [data-theme="light"] #theme-toggle .i-sun { display: block; }
+  [data-theme="light"] #theme-toggle .i-moon { display: none; }
+  @media (min-width: 1000px) {
+    .site-nav .nav-toggle { display: none; }
+    .nav-links { display: flex; flex-direction: row; width: auto; padding: 0; gap: .15rem; order: 1; }
+    .nav-links a { padding: .45rem .85rem; font-size: .95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    #theme-toggle { order: 2; margin-left: .4rem; }
+  }
+
+  /* =================== LAYOUT =================== */
+  main { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem 1rem; }
+  section.page-section { padding: 3.5rem 0 1rem; }
+  .section-head { max-width: 760px; }
+  .lead { font-size: 1.12rem; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; box-shadow: var(--shadow); margin: 1rem 0; }
+  .grid-2 { display: grid; gap: 1.25rem; }
+  .grid-2 > div > .card:first-child, .grid-2 > .card { margin-top: 0; }
+  @media (min-width: 860px) { .grid-2 { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .section-icon { vertical-align: -5px; margin-right: .4rem; color: var(--gold); }
+
+  /* =================== BUTTONS =================== */
+  .btn {
+    font: inherit; cursor: pointer; border-radius: 999px; padding: .7rem 1.25rem; min-height: 46px;
+    border: 1px solid var(--border-strong); background: var(--card-2); color: var(--text);
+    font-weight: 650; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+    transition: transform .15s ease, background-color .2s, box-shadow .2s, border-color .2s;
+  }
+  .btn:hover { border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-soft); }
+  .btn:active { transform: scale(.96); }
+  .btn-primary { background: linear-gradient(180deg, color-mix(in srgb, var(--gold-strong) 85%, #fff) 0%, var(--gold-strong) 100%); background-color: var(--gold-strong); color: var(--gold-ink); border-color: transparent; box-shadow: 0 6px 22px var(--glow-gold); }
+  .btn-primary:hover { box-shadow: 0 0 0 4px var(--gold-soft), 0 8px 26px var(--glow-gold); }
+  .btn-small { padding: .4rem .9rem; min-height: 40px; font-size: .92rem; }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
+  .linklike { font: inherit; background: none; border: 0; padding: 0; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+  /* =================== SPOT TICKER =================== */
+  .ticker-wrap { max-width: var(--maxw); margin: .9rem auto 0; padding: 0 1rem; }
+  .ticker {
+    display: grid; gap: .6rem; padding: .7rem; border-radius: var(--radius);
+    background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .ticks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin: 0; padding: 0; list-style: none; }
+  .tick { display: flex; flex-direction: column; gap: 0; padding: .45rem .75rem; border-radius: 16px; background: var(--card-2); min-width: 0; }
+  .tick-metal { display: flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .tick-metal i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .tick-price { font-size: 1.05rem; font-weight: 780; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tick-mode { font-size: .78rem; color: var(--muted); }
+  .sw-gold { background: radial-gradient(circle at 35% 30%, #fbe7a6, #c9971f); }
+  .sw-silver { background: radial-gradient(circle at 35% 30%, #f7f9fb, #8f98a5); }
+  .sw-platinum { background: radial-gradient(circle at 35% 30%, #eef1f6, #6f7a8c); }
+  .tick-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; font-size: .86rem; color: var(--muted); padding: 0 .35rem; }
+  .tick-meta strong { color: var(--text); font-weight: 650; }
+  .status { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; color: var(--text); }
+  .status .dot { width: 10px; height: 10px; border-radius: 50%; background: #8a8478; flex: 0 0 auto; }
+  .status.live .dot { background: #34c77b; animation: pulse 2.2s ease-out infinite; }
+  .status.delayed .dot { background: #f0b43c; }
+  .status.stale .dot, .status.error .dot { background: #b8796f; }
+  .status.stale, .status.error { color: var(--stale); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52,199,123,.55); } 70% { box-shadow: 0 0 0 8px rgba(52,199,123,0); } 100% { box-shadow: 0 0 0 0 rgba(52,199,123,0); } }
+  .not-dealer { font-weight: 650; color: var(--text); }
+  #spot-settings-toggle { margin-left: auto; }
+  .ticker-msg { margin: .2rem .35rem; padding: .55rem .85rem; border-radius: var(--radius-sm); background: var(--card-2); font-size: .92rem; }
+  #spot-settings { border-top: 1px solid var(--border); padding: .9rem .35rem .2rem; }
+  .spot-rows { display: grid; gap: .9rem; }
+  @media (min-width: 860px) { .spot-rows { grid-template-columns: repeat(3, 1fr); } }
+  .spot-row legend { font-weight: 700; margin-bottom: .35rem; }
+  .spot-row .seg { margin-bottom: .5rem; }
+  @media (min-width: 720px) {
+    .ticker { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; border-radius: 30px; padding: .5rem .6rem; }
+    .ticker.expanded { border-radius: var(--radius); }
+    .tick { flex-direction: row; align-items: baseline; gap: .5rem; border-radius: 999px; padding: .45rem .9rem; }
+    .tick-mode { display: none; }
+    .ticker > .ticker-msg, .ticker > #spot-settings { grid-column: 1 / -1; }
+  }
+
+  /* =================== HERO =================== */
+  .hero { position: relative; padding: 3rem 0 .5rem; display: grid; gap: 1.5rem; align-items: center; }
+  .hero h1 { font-size: clamp(2.3rem, 6.4vw, 3.9rem); font-weight: 820; letter-spacing: -.035em; line-height: 1.04; margin: 0 0 .8rem; max-width: 14ch; }
+  .hero h1 em { font-style: normal; color: var(--gold); text-shadow: 0 0 34px var(--glow-gold); }
+  .hero .lead { max-width: 52ch; margin: 0; }
+  .hero-art { display: none; position: relative; justify-self: center; width: 260px; height: 210px; }
+  .hero-art::before { content: ""; position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(circle at 40% 45%, var(--glow-gold), transparent 62%), radial-gradient(circle at 70% 60%, var(--glow-silver), transparent 60%); }
+  .hero-art svg { position: absolute; filter: drop-shadow(0 14px 26px rgba(0,0,0,.35)); }
+  .hero-art .c1 { width: 160px; height: 160px; left: 10px; top: 10px; animation: float 7s ease-in-out infinite; }
+  .hero-art .c2 { width: 120px; height: 120px; right: 0; bottom: 0; animation: float 7s ease-in-out -3.5s infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+  @media (min-width: 820px) { .hero { grid-template-columns: 1fr auto; } .hero-art { display: block; } }
+
+  /* =================== CATALOG =================== */
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 .4rem; padding: 0; }
+  .filter {
+    font: inherit; font-weight: 650; cursor: pointer; min-height: 44px; padding: .45rem 1.15rem; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--card); color: var(--text);
+    transition: transform .15s, background-color .2s, box-shadow .2s, border-color .2s;
+  }
+  .filter:hover { border-color: var(--gold); }
+  .filter:active { transform: scale(.96); }
+  .filter[aria-pressed="true"] { background: var(--gold-strong); color: var(--gold-ink); border-color: transparent; box-shadow: 0 4px 18px var(--glow-gold); }
+  .catalog-meta { font-size: .9rem; color: var(--muted); margin: .3rem 0 1.2rem; }
+  .coin-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 640px) { .coin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .coin-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .coin-card {
+    --accent: 236, 200, 114;
+    position: relative; display: flex; flex-direction: column; gap: .85rem; padding: 1.5rem 1.4rem 1.4rem; border-radius: 24px;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(150deg, rgba(var(--accent), .55), rgba(var(--accent), .06) 38%, var(--border) 62%, rgba(var(--accent), .30)) border-box;
+    box-shadow: var(--shadow);
+    transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s;
+    animation: card-in .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 45ms);
+  }
+  .coin-card[data-metal="silver"] { --accent: 200, 210, 224; }
+  .coin-card[data-metal="platinum"] { --accent: 170, 185, 210; }
+  [data-theme="light"] .coin-card { --accent: 190, 140, 40; }
+  [data-theme="light"] .coin-card[data-metal="silver"] { --accent: 130, 140, 155; }
+  [data-theme="light"] .coin-card[data-metal="platinum"] { --accent: 110, 125, 150; }
+  .coin-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift), 0 16px 50px rgba(var(--accent), .16); }
+  @keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .coin-art { position: relative; display: grid; place-items: center; height: 150px; margin: -.2rem 0 .1rem; }
+  .coin-art::before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, rgba(var(--accent), .30), transparent 64%); }
+  .coin-art svg { position: relative; width: 122px; height: 122px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.32)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .coin-card:hover .coin-art svg { transform: rotate(-8deg) scale(1.04); }
+  .coin-name { margin: 0; font-size: 1.2rem; font-weight: 750; }
+  .coin-tag { display: inline-block; margin-top: .35rem; font-size: .8rem; font-weight: 650; color: var(--muted); background: var(--card-2); border-radius: 999px; padding: .15rem .65rem; }
+  .coin-specs { margin: 0; color: var(--muted); font-size: .93rem; font-variant-numeric: tabular-nums; }
+  .coin-melt { margin: 0; }
+  .k-label { display: block; font-size: .78rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .coin-melt-value { display: block; font-size: clamp(2rem, 6vw, 2.4rem); font-weight: 820; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; margin: .15rem 0 .1rem; }
+  .k-caption { font-size: .82rem; color: var(--muted); }
+  .coin-est { background: var(--card-2); border-radius: 18px; padding: .85rem 1rem; }
+  .coin-est-range { display: block; font-size: 1.15rem; font-weight: 750; font-variant-numeric: tabular-nums; margin: .1rem 0; }
+  .coin-est p { margin: .3rem 0 0; font-size: .86rem; color: var(--muted); }
+  .illus { display: inline-block; font-size: .74rem; font-weight: 700; border-radius: 999px; padding: .05rem .5rem; background: var(--gold-soft); color: var(--text); vertical-align: 1px; }
+  .coin-links-label { font-size: .82rem; font-weight: 700; color: var(--muted); margin: 0 0 .4rem; }
+  .coin-links { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+  .pill-link {
+    display: inline-flex; align-items: center; gap: .3rem; min-height: 40px; padding: .35rem .85rem; border-radius: 999px;
+    border: 1px solid var(--border-strong); color: var(--text); text-decoration: none; font-size: .9rem; font-weight: 600;
+    transition: border-color .2s, box-shadow .2s, transform .15s;
+  }
+  .pill-link:hover { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+  .pill-link:active { transform: scale(.96); }
+  .pill-link .arr { color: var(--gold); font-weight: 800; }
+  .coin-card .breakdown { margin-top: auto; width: 100%; }
+
+  /* =================== FORMS =================== */
+  .field { margin: 0 0 1.1rem; }
+  .field > label, .field > .label, fieldset > legend { display: block; font-weight: 650; margin-bottom: .35rem; }
+  .hint { font-size: .9rem; color: var(--muted); margin: .3rem 0 0; }
+  input[type="text"], input[type="date"], input[type="number"], select, input[type="search"] {
+    font: inherit; font-size: 1.08rem; width: 100%; min-height: 50px; padding: .55rem .95rem;
+    border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--input); color: var(--text);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input:focus, select:focus { border-color: var(--focus); box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 22%, transparent); }
+  input[aria-invalid="true"] { border-color: var(--error); background: var(--error-bg); }
+  .err { color: var(--error); font-size: .92rem; margin: .3rem 0 0; font-weight: 650; }
+  .err:empty { display: none; }
+  .input-row { display: flex; gap: .5rem; }
+  .input-row > :first-child { flex: 1 1 auto; min-width: 0; }
+  .input-row > select { flex: 0 0 auto; width: auto; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; min-width: 0; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--input); }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg span { display: block; padding: .45rem 1rem; min-height: 40px; line-height: 1.6; cursor: pointer; border-radius: 999px; font-weight: 600; transition: background-color .2s; }
+  .seg input:checked + span { background: var(--gold-strong); color: var(--gold-ink); }
+  .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .example-tag { display: inline-block; font-size: .74rem; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; background: var(--gold-soft); color: var(--text); border-radius: 999px; padding: .1rem .55rem; margin-left: .35rem; vertical-align: 2px; }
+  .example-tag.is-live { background: var(--ok-bg); color: var(--ok); }
+  .notice { border: 1px solid var(--border); border-left: 4px solid var(--gold-strong); background: var(--card-2); padding: .8rem 1rem; border-radius: var(--radius-sm); font-size: .95rem; margin: .9rem 0; }
+  .notice.warn { border-left-color: var(--error); }
+
+  /* =================== RESULTS =================== */
+  .results { background: var(--card-2); }
+  .big-figure { font-size: clamp(2.2rem, 7vw, 3rem); font-weight: 820; letter-spacing: -.03em; color: var(--gold); line-height: 1.08; margin: .2rem 0 .5rem; font-variant-numeric: tabular-nums; word-break: break-word; }
+  .result-list { display: grid; grid-template-columns: 1fr auto; gap: .45rem 1rem; margin: .6rem 0; }
+  .result-list dt { color: var(--muted); }
+  .result-list dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .math { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem; background: var(--input); border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); padding: .9rem; overflow-x: auto; }
+  .math ol { margin: 0; padding-left: 1.3rem; }
+  .math li { margin: .35rem 0; }
+  .forms-of-purity { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .45rem; }
+  .chip { background: var(--silver-soft); color: var(--text); border-radius: 999px; padding: .15rem .7rem; font-size: .9rem; font-variant-numeric: tabular-nums; }
+
+  /* =================== STACKED BAR =================== */
+  .stack { display: flex; width: 100%; height: 56px; border-radius: 16px; overflow: hidden; }
+  .stack > div { display: flex; align-items: center; justify-content: center; font-weight: 750; font-size: .9rem; color: #1b1815; text-align: center; padding: 0 .3rem; overflow: hidden; white-space: nowrap; transition: flex-grow .35s ease; }
+  .seg-melt { background: linear-gradient(180deg, #f0cd6e, var(--gold-fill)); }
+  .seg-premium { background: linear-gradient(180deg, #ccd2da, var(--silver-fill)); }
+  .seg-collector { background: var(--collector-fill); color: #fff !important; }
+  .stack .lbl-short { display: none; }
+  @media (max-width: 480px) {
+    .stack > .seg-premium, .stack > .seg-collector { font-size: .65rem; padding: 0 1px; letter-spacing: -.01em; }
+    .stack .lbl-full { display: none; }
+    .stack .lbl-short { display: inline; }
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; list-style: none; padding: 0; margin: .7rem 0 0; font-size: .95rem; }
+  .legend li { display: flex; align-items: center; gap: .45rem; }
+  .sw { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+
+  /* =================== TERMS / DETAILS =================== */
+  .term { font: inherit; color: inherit; background: none; border: 0; padding: 0; border-bottom: 2px dotted var(--gold); cursor: help; border-radius: 0; }
+  .term:hover { color: var(--gold); }
+  #term-pop { position: absolute; z-index: 60; max-width: min(340px, calc(100vw - 24px)); background: var(--card); color: var(--text); border: 1px solid var(--border-strong); box-shadow: var(--shadow-lift); border-radius: 18px; padding: .9rem 1rem; font-size: .95rem; }
+  #term-pop strong { display: block; margin-bottom: .2rem; }
+  details.what { margin: .3rem 0 .8rem; }
+  details.what summary { cursor: pointer; color: var(--gold); font-weight: 650; font-size: .95rem; border-radius: 8px; }
+  details.what > div { padding: .4rem 0 0 .2rem; font-size: .95rem; }
+  details.xcard { margin: 0 0 1.1rem; }
+  details.xcard > summary { cursor: pointer; display: flex; align-items: center; gap: .6rem; min-height: 44px; list-style: none; }
+  details.xcard > summary::-webkit-details-marker { display: none; }
+  details.xcard > summary::before { content: "+"; display: grid; place-items: center; font-weight: 800; color: var(--gold-ink); background: var(--gold-strong); width: 1.7em; height: 1.7em; border-radius: 50%; flex: 0 0 auto; }
+  details.xcard[open] > summary::before { content: "−"; }
+  details.xcard > summary h3 { margin: 0; }
+  details.xcard[open] > :not(summary) { animation: fade-in .3s ease both; }
+  @keyframes fade-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @media print { details.xcard > summary::before { content: none; } }
+
+  /* =================== COLLECTOR DEMO =================== */
+  input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--gold-strong); }
+  .switch { display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; min-height: 44px; font-weight: 650; }
+  .switch input { width: 22px; height: 22px; accent-color: var(--gold-strong); }
+
+  /* =================== QUIZ =================== */
+  .progress { height: 10px; background: var(--silver-soft); border-radius: 999px; overflow: hidden; margin: .5rem 0 1rem; }
+  .progress > div { height: 100%; background: linear-gradient(90deg, var(--gold-fill), var(--gold-strong)); width: 0; transition: width .35s ease; border-radius: 999px; }
+  .options { display: grid; gap: .55rem; }
+  .option { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border: 1px solid var(--border-strong); border-radius: 16px; cursor: pointer; min-height: 50px; background: var(--input); transition: border-color .2s, background-color .2s, transform .15s; }
+  .option:hover { border-color: var(--gold); }
+  .option:active { transform: scale(.99); }
+  .option input { width: 20px; height: 20px; accent-color: var(--gold-strong); flex: 0 0 auto; }
+  .option:has(input:checked) { border-color: var(--gold); background: var(--gold-soft); }
+  .feedback { margin-top: .9rem; padding: .75rem 1rem; border-radius: var(--radius-sm); }
+  .feedback.ok { background: var(--ok-bg); color: var(--ok); }
+  .feedback.no { background: var(--error-bg); color: var(--error); }
+  .feedback:empty { display: none; }
+  .tip-group h3 { border-bottom: 1px solid var(--border-strong); padding-bottom: .3rem; }
+  .tip { margin: .75rem 0; padding: .9rem 1.1rem; background: var(--card); border: 1px solid var(--border); border-radius: 18px; }
+  .tip h4 { margin: 0 0 .25rem; font-size: 1.04rem; }
+  .tip p { margin: .2rem 0 .4rem; }
+  .tip .why { font-size: .85rem; color: var(--muted); }
+
+  /* =================== GLOSSARY =================== */
+  .gloss-list { margin: 1rem 0 0; display: grid; gap: .6rem; }
+  @media (min-width: 860px) { .gloss-list { grid-template-columns: 1fr 1fr; } }
+  .gloss-list > div { padding: .9rem 1.1rem; background: var(--card); border: 1px solid var(--border); border-radius: 18px; }
+  .gloss-list dt { font-weight: 750; }
+  .gloss-list dd { margin: .2rem 0 0; color: var(--muted); }
+  mark { background: var(--gold-soft); color: inherit; border-radius: 4px; }
+
+  /* =================== FOOTER =================== */
+  footer { border-top: 1px solid var(--border); padding: 2rem 1rem 2.5rem; margin-top: 3rem; background: radial-gradient(800px 300px at 50% 0%, var(--glow-gold), transparent 70%), var(--bg-2); }
+  footer .inner { max-width: var(--maxw); margin: 0 auto; font-size: .95rem; }
+  .disclaimer { font-weight: 650; border: 1px solid var(--gold); border-radius: 18px; padding: .9rem 1.1rem; background: var(--card); }
+
+  /* =================== MOTION PREFERENCES =================== */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* =================== PRINT =================== */
+  @media print {
+    :root, [data-theme="dark"], [data-theme="light"] { --bg: #fff; --bg-2: #fff; --card: #fff; --card-2: #fff; --input: #fff; --text: #000; --muted: #333; --gold: #000; --border: #999; --border-strong: #999; }
+    body { background: #fff; }
+    .site-nav, .no-print, .btn-row, #term-pop, .ticker-wrap { display: none !important; }
+    body.print-tips main > section:not(#quiz), body.print-tips #quiz > :not(#quiz-results) { display: none !important; }
+    body.print-tips #quiz-results .btn-row { display: none !important; }
+    .card, .tip, .coin-card { box-shadow: none; break-inside: avoid; animation: none; }
+    a { color: #000; }
+    a[href^="#"]::after { content: ""; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Inline SVG symbol sprite + shared gradients (no external images) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g-face-gold" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fdeab0"/><stop offset=".5" stop-color="#e9bf58"/><stop offset="1" stop-color="#b3841f"/></radialGradient>
+    <linearGradient id="g-rim-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8d987"/><stop offset=".5" stop-color="#c99a2e"/><stop offset="1" stop-color="#8d6512"/></linearGradient>
+    <radialGradient id="g-face-silver" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d3d8df"/><stop offset="1" stop-color="#8e97a4"/></radialGradient>
+    <linearGradient id="g-rim-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f4f7"/><stop offset=".5" stop-color="#a9b1bc"/><stop offset="1" stop-color="#6f7884"/></linearGradient>
+    <radialGradient id="g-face-platinum" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f4f7fc"/><stop offset=".5" stop-color="#bcc5d3"/><stop offset="1" stop-color="#76829a"/></radialGradient>
+    <linearGradient id="g-rim-platinum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6ebf3"/><stop offset=".5" stop-color="#9aa5b7"/><stop offset="1" stop-color="#5f6a80"/></linearGradient>
+  </defs>
+  <symbol id="i-coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="url(#g-rim-gold)"/><circle cx="16" cy="16" r="11.5" fill="url(#g-face-gold)"/><circle cx="16" cy="16" r="9" fill="none" stroke="#8a6414" stroke-width="1" stroke-dasharray="1.5 1.5" opacity=".7"/><path d="M16 9.5l1.9 4 4.4.5-3.3 3 .9 4.3L16 19.1l-3.9 2.2.9-4.3-3.3-3 4.4-.5z" fill="#8a6414"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="3.5"/><circle cx="17" cy="7" r="3.5"/><circle cx="7" cy="17" r="3.5"/><circle cx="17" cy="17" r="3.5"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="7" y="5.5" width="10" height="4" rx="1" fill="currentColor"/><g fill="currentColor"><circle cx="8.5" cy="13" r="1.2"/><circle cx="12" cy="13" r="1.2"/><circle cx="15.5" cy="13" r="1.2"/><circle cx="8.5" cy="17" r="1.2"/><circle cx="12" cy="17" r="1.2"/><circle cx="15.5" cy="17" r="1.2"/></g></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M6.5 7 3.5 14h6L6.5 7Zm11 0-3 7h6l-3-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9l4-6Zm-4 6h20M9 3l3 18m3-18-3 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5v-15Zm0 15A1.5 1.5 0 0 0 5.5 21H20v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M4 18h16M4 13h16M4 8h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><svg width="32" height="32" aria-hidden="true"><use href="#i-coin"/></svg>Coin Sense</a>
+    <button type="button" class="btn btn-small icon-btn" id="theme-toggle" aria-pressed="true" title="Switch to light (warm) mode"><svg class="i-moon" width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i-sun" width="20" height="20" aria-hidden="true"><use href="#i-sun"/></svg><span class="visually-hidden">Dark mode</span></button>
+    <button type="button" class="btn btn-small nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links"><svg width="20" height="20" aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#catalog">Catalog</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#checker">Price check</a></li>
+      <li><a href="#collector">Bullion vs. Collectible</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#glossary">Glossary</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===================== LIVE SPOT TICKER ===================== -->
+<section class="ticker-wrap" id="spot-ticker" aria-labelledby="ticker-h">
+  <h2 id="ticker-h" class="visually-hidden">Spot prices</h2>
+  <div class="ticker" id="ticker-box">
+    <ul class="ticks" aria-live="polite" aria-atomic="false">
+      <li class="tick" id="tick-gold"><span class="tick-metal"><i class="sw-gold" aria-hidden="true"></i>Gold</span><span class="tick-price" id="tick-gold-price">—</span><span class="tick-mode" id="tick-gold-mode"></span></li>
+      <li class="tick" id="tick-silver"><span class="tick-metal"><i class="sw-silver" aria-hidden="true"></i>Silver</span><span class="tick-price" id="tick-silver-price">—</span><span class="tick-mode" id="tick-silver-mode"></span></li>
+      <li class="tick" id="tick-platinum"><span class="tick-metal"><i class="sw-platinum" aria-hidden="true"></i>Platinum</span><span class="tick-price" id="tick-platinum-price">—</span><span class="tick-mode" id="tick-platinum-mode"></span></li>
+    </ul>
+    <div class="tick-meta">
+      <span class="status" id="live-status" role="status"><span class="dot" aria-hidden="true"></span><span id="live-status-text">Loading live prices…</span></span>
+      <span>USD per troy oz · <strong>Gold API</strong> · <span id="spot-asof">as of —</span></span>
+      <span class="not-dealer">Spot price, not a dealer price</span>
+      <button type="button" class="btn btn-small" id="spot-settings-toggle" aria-expanded="false" aria-controls="spot-settings">Live or my own price</button>
+    </div>
+    <p class="ticker-msg" id="spot-fallback" role="status" hidden></p>
+    <p class="ticker-msg" id="spot-currency-note" hidden></p>
+    <div id="spot-settings" hidden>
+      <p class="hint" style="margin:0 0 .8rem">For each metal, choose the live spot price from Gold API or type your own. Your own prices are used everywhere: the catalog, the calculator and the price checker. They're never sent anywhere.</p>
+      <div class="spot-rows">
+        <fieldset class="spot-row">
+          <legend>Gold</legend>
+          <div class="seg" role="radiogroup" aria-label="Gold spot price source">
+            <label><input type="radio" name="spotmode-gold" value="live" checked><span>Live</span></label>
+            <label><input type="radio" name="spotmode-gold" value="manual"><span>My own price</span></label>
+          </div>
+          <label for="manual-spot-gold" class="hint" style="display:block">My gold spot price per troy oz <span class="example-tag" id="manual-spot-gold-tag">Example value</span></label>
+          <input type="text" id="manual-spot-gold" inputmode="decimal" autocomplete="off" aria-describedby="manual-spot-gold-err manual-spot-hint">
+          <p class="err" id="manual-spot-gold-err" role="alert"></p>
+        </fieldset>
+        <fieldset class="spot-row">
+          <legend>Silver</legend>
+          <div class="seg" role="radiogroup" aria-label="Silver spot price source">
+            <label><input type="radio" name="spotmode-silver" value="live" checked><span>Live</span></label>
+            <label><input type="radio" name="spotmode-silver" value="manual"><span>My own price</span></label>
+          </div>
+          <label for="manual-spot-silver" class="hint" style="display:block">My silver spot price per troy oz <span class="example-tag" id="manual-spot-silver-tag">Example value</span></label>
+          <input type="text" id="manual-spot-silver" inputmode="decimal" autocomplete="off" aria-describedby="manual-spot-silver-err manual-spot-hint">
+          <p class="err" id="manual-spot-silver-err" role="alert"></p>
+        </fieldset>
+        <fieldset class="spot-row">
+          <legend>Platinum</legend>
+          <div class="seg" role="radiogroup" aria-label="Platinum spot price source">
+            <label><input type="radio" name="spotmode-platinum" value="live" checked><span>Live</span></label>
+            <label><input type="radio" name="spotmode-platinum" value="manual"><span>My own price</span></label>
+          </div>
+          <label for="manual-spot-platinum" class="hint" style="display:block">My platinum spot price per troy oz <span class="example-tag" id="manual-spot-platinum-tag">Example value</span></label>
+          <input type="text" id="manual-spot-platinum" inputmode="decimal" autocomplete="off" aria-describedby="manual-spot-platinum-err manual-spot-hint">
+          <p class="err" id="manual-spot-platinum-err" role="alert"></p>
+        </fieldset>
+      </div>
+      <p class="hint" id="manual-spot-hint">Example only, enter today's spot price. Use the same currency you picked in the calculator. Check a current, reputable source before relying on any number.</p>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div>
+    <h1 id="hero-h">What is a coin <em>really</em> worth?</h1>
+    <p class="lead">See what the metal in popular gold and silver coins is worth at today's spot price, a rough illustrative estimate of what dealers charge, and links to check the real price yourself. Nothing you type leaves your device.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#catalog"><svg width="20" height="20" aria-hidden="true"><use href="#i-grid"/></svg>Browse coins</a>
+      <a class="btn" href="#quiz"><svg width="20" height="20" aria-hidden="true"><use href="#i-quiz"/></svg>Take the quiz</a>
+    </div>
+  </div>
+  <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+</section>
+
+<!-- ===================== COIN CATALOG ===================== -->
+<section class="page-section" id="catalog" aria-labelledby="catalog-h" style="padding-top:2rem">
+  <div class="section-head">
+    <h2 id="catalog-h"><svg class="section-icon" width="28" height="28" aria-hidden="true"><use href="#i-grid"/></svg>Coin catalog</h2>
+    <p>Each card shows the coin's <button type="button" class="term" data-term="melt">metal value</button> at the current <button type="button" class="term" data-term="spot">spot price</button> and an <strong>illustrative</strong> estimate of what dealers might charge. Coin Sense doesn't sell anything. Dealers set their own prices, and the real price is always on their website.</p>
+  </div>
+  <div class="filters" id="catalog-filters" role="group" aria-label="Filter coins">
+    <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="filter" data-filter="gold" aria-pressed="false">Gold</button>
+    <button type="button" class="filter" data-filter="silver" aria-pressed="false">Silver</button>
+    <button type="button" class="filter" data-filter="us" aria-pressed="false">US</button>
+    <button type="button" class="filter" data-filter="world" aria-pressed="false">World</button>
+    <button type="button" class="filter" data-filter="pre1965" aria-pressed="false">Pre-1965</button>
+  </div>
+  <p class="catalog-meta" id="catalog-meta" aria-live="polite"></p>
+  <ul class="coin-grid" id="coin-grid"></ul>
+  <p class="hint" style="margin-top:1.2rem">Estimated dealer prices use premium ranges chosen by this app's author for illustration. They are not market data and not a quote. Premiums vary by dealer, product, quantity, payment method and market conditions. Links open other websites in a new tab; listing a site isn't an endorsement.</p>
+</section>
+
+<!-- ===================== HOW PRICES WORK (was "Start here"; id kept) ===================== -->
+<section class="page-section" id="start" aria-labelledby="start-h">
+  <h2 id="start-h"><svg class="section-icon" width="28" height="28" aria-hidden="true"><use href="#i-start"/></svg>How a coin's price is built</h2>
+  <p>A coin's price is easiest to understand as three layers stacked on top of each other. The bottom layer is its
+    <button type="button" class="term" data-term="melt">melt value</button>: what the precious metal inside would be worth at today's
+    <button type="button" class="term" data-term="spot">spot price</button>. On top of that, dealers add a
+    <button type="button" class="term" data-term="premium">premium</button> to cover minting, shipping, overhead and profit, so you'll almost always pay more than melt value.
+    Some coins also have a third layer, <button type="button" class="term" data-term="numismatic">collector value</button>, which comes from rarity, condition and demand among collectors, and it can be far bigger than the metal itself.</p>
+
+  <div class="card" aria-labelledby="stack-h">
+    <h3 id="stack-h" style="margin-top:0">The three layers of a coin's price</h3>
+    <div class="stack" role="img" aria-label="Stacked bar: melt value is the largest base layer, then a dealer premium, then an optional collector value layer. Proportions are hypothetical.">
+      <div class="seg-melt" style="flex:70">Melt value</div>
+      <div class="seg-premium" style="flex:12"><span class="lbl-full">Premium</span><span class="lbl-short">Prem.</span></div>
+      <div class="seg-collector" style="flex:18"><span class="lbl-full">Collector</span><span class="lbl-short">Collect.</span></div>
+    </div>
+    <ul class="legend">
+      <li><span class="sw seg-melt" aria-hidden="true"></span><span><strong>Melt value</strong>: the metal inside</span></li>
+      <li><span class="sw seg-premium" aria-hidden="true"></span><span><strong>Dealer premium</strong>: minting, distribution, overhead, profit</span></li>
+      <li><span class="sw seg-collector" aria-hidden="true"></span><span><strong>Collector value</strong>: rarity, condition, demand (many coins have none)</span></li>
+    </ul>
+    <p class="hint">Hypothetical proportions for illustration only. Real coins vary widely: a common bullion coin may have almost no collector layer, while a rare coin's collector layer can dwarf everything else.</p>
+  </div>
+
+  <div class="btn-row">
+    <a class="btn btn-primary" href="#calculator"><svg width="20" height="20" aria-hidden="true"><use href="#i-calc"/></svg>Work out melt value</a>
+    <a class="btn" href="#checker"><svg width="20" height="20" aria-hidden="true"><use href="#i-scale"/></svg>Is this price fair?</a>
+    <a class="btn" href="#quiz"><svg width="20" height="20" aria-hidden="true"><use href="#i-quiz"/></svg>Take the beginner quiz</a>
+  </div>
+</section>
+
+<!-- ===================== 2. MELT VALUE CALCULATOR ===================== -->
+<section class="page-section" id="calculator" aria-labelledby="calc-h">
+  <h2 id="calc-h" tabindex="-1"><svg class="section-icon" width="28" height="28" aria-hidden="true"><use href="#i-calc"/></svg>Melt value calculator</h2>
+  <p>Find out what the metal inside a coin is worth. Pick a coin or enter your own, type in today's spot price, and the results update as you type.</p>
+
+  <div class="grid-2">
+    <form class="card" id="calc-form" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="currency">Currency</label>
+        <select id="currency">
+          <option value="USD" selected>USD: US dollar</option>
+          <option value="EUR">EUR: Euro</option>
+          <option value="GBP">GBP: British pound</option>
+          <option value="CAD">CAD: Canadian dollar</option>
+          <option value="AUD">AUD: Australian dollar</option>
+          <option value="CHF">CHF: Swiss franc</option>
+          <option value="JPY">JPY: Japanese yen</option>
+          <option value="INR">INR: Indian rupee</option>
+          <option value="ZAR">ZAR: South African rand</option>
+        </select>
+        <p class="hint">Changing currency only changes how numbers are shown. It does <strong>not</strong> convert anything, so enter spot prices and dealer prices in the currency you choose.</p>
+      </div>
+
+      <fieldset>
+        <legend>Metal</legend>
+        <div class="seg" id="metal-seg">
+          <label><input type="radio" name="metal" value="gold" checked><span>Gold</span></label>
+          <label><input type="radio" name="metal" value="silver"><span>Silver</span></label>
+          <label><input type="radio" name="metal" value="platinum"><span>Platinum</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="spot">Spot price per <button type="button" class="term" data-term="troyoz">troy ounce</button> <span class="example-tag" id="spot-example-tag">Example value</span></label>
+        <input type="text" id="spot" inputmode="decimal" autocomplete="off" aria-describedby="spot-hint spot-err">
+        <p class="hint" id="spot-hint"><span id="spot-hint-mode">Example only, enter today's spot price</span> for the selected metal, in your chosen currency. Type a number at any time to use your own <button type="button" class="term" data-term="spot">spot price</button>. Check a current, reputable source before relying on any number here.</p>
+        <button type="button" class="btn btn-small" id="spot-use-live" hidden style="margin-top:.5rem">Use the live price instead</button>
+        <p class="err" id="spot-err" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="spot-date">Spot price last updated by you</label>
+        <input type="date" id="spot-date" aria-describedby="spot-date-hint">
+        <p class="hint" id="spot-date-hint">Optional. A reminder to yourself of when you last checked the price. Spot prices change throughout the day.</p>
+      </div>
+
+      <div class="field">
+        <label for="preset">Coin</label>
+        <select id="preset"></select>
+        <p class="hint">Choosing a coin fills in its official weight and purity below. Pick "Custom coin" to type your own.</p>
+        <p class="hint" id="preset-notes" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="weight" id="weight-label">Gross weight (per coin)</label>
+        <div class="input-row">
+          <input type="text" id="weight" inputmode="decimal" autocomplete="off" aria-describedby="weight-hint weight-err">
+          <div class="seg" role="radiogroup" aria-label="Weight unit">
+            <label><input type="radio" name="wunit" value="g" checked><span>g</span></label>
+            <label><input type="radio" name="wunit" value="ozt"><span>troy oz</span></label>
+          </div>
+        </div>
+        <p class="hint" id="weight-hint"><button type="button" class="term" data-term="gross">Gross weight</button> is the weight of the whole coin, including any other metals mixed in. A <strong>troy ounce</strong> (31.1034768 g) is not the same as the ounce on a kitchen scale (about 28.35 g); precious metals are always priced per troy ounce.</p>
+        <p class="err" id="weight-err" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="purity">Purity / <button type="button" class="term" data-term="fineness">fineness</button></label>
+        <div class="input-row">
+          <input type="text" id="purity" inputmode="decimal" autocomplete="off" aria-describedby="purity-hint purity-err purity-forms">
+          <select id="purity-mode" aria-label="Purity is entered as">
+            <option value="decimal">decimal</option>
+            <option value="percent">%</option>
+            <option value="karat">karat</option>
+          </select>
+        </div>
+        <p class="hint" id="purity-hint">Type it any way you like: <code>0.999</code>, <code>99.9%</code> or <code>22k</code>. A "%" or "k" at the end overrides the dropdown.</p>
+        <div class="forms-of-purity" id="purity-forms" aria-live="polite"></div>
+        <p class="err" id="purity-err" role="alert"></p>
+        <details class="what"><summary>What do decimal, % and karat mean?</summary><div>They're three ways of saying how much of the coin is the precious metal. <strong>0.999</strong> (decimal) = <strong>99.9%</strong> = about <strong>24 karat</strong>. Karats count in 24ths, so 22k means 22 parts gold out of 24, which is 0.9167 or 91.67%.</div></details>
+      </div>
+
+      <div class="field">
+        <label for="qty">Quantity</label>
+        <input type="text" id="qty" inputmode="numeric" autocomplete="off" value="1" aria-describedby="qty-err">
+        <p class="err" id="qty-err" role="alert"></p>
+      </div>
+    </form>
+
+    <div>
+      <div class="card results" id="calc-results" aria-live="polite" aria-atomic="false">
+        <h3 style="margin-top:0">Melt value per coin</h3>
+        <p class="big-figure" id="out-melt-each">—</p>
+        <dl class="result-list">
+          <dt>Total melt value (<span id="out-qty-label">1 coin</span>)</dt><dd id="out-melt-total">—</dd>
+          <dt><button type="button" class="term" data-term="pure">Pure metal content</button> per coin</dt><dd id="out-pure-oz">—</dd>
+          <dt>…in grams</dt><dd id="out-pure-g">—</dd>
+          <dt>Gross weight per coin</dt><dd id="out-gross">—</dd>
+        </dl>
+        <p class="hint" id="out-status"></p>
+        <p class="hint" id="out-rounding-note" hidden>Mints describe this coin as containing 1 troy oz of pure metal. Published weight and purity figures are rounded, so the calculator's result can differ from the stated content by a small fraction of a percent.</p>
+      </div>
+      <div class="notice">
+        <strong>Gross weight vs. pure metal content.</strong> Gross weight is the whole coin. Pure metal content is gross weight × purity, so only that part counts towards melt value. For example, a 22-karat coin is about 91.67% gold. The rest is usually copper or silver, added to make it harder wearing.
+        <p style="margin-bottom:0"><strong>Teaching moment:</strong> a 1 oz 22-karat coin such as the American Gold Eagle or Krugerrand weighs <em>more</em> than one troy ounce (about 33.93 g, or 1.09 troy oz) but contains exactly one troy ounce of pure gold. The extra weight is alloy. <button type="button" class="btn btn-small" id="try-22k">See it: load the 1 oz Gold Eagle</button> and compare "Gross weight" with "Pure metal content" in the results.</p>
+      </div>
+      <div class="card">
+        <button type="button" class="btn btn-small" id="math-toggle" aria-expanded="false" aria-controls="math-box">Show the math</button>
+        <div id="math-box" class="math" hidden style="margin-top:.75rem">
+          <p style="margin-top:0"><strong>melt value = gross weight (troy oz) × purity × spot price</strong></p>
+          <ol id="math-steps"></ol>
+          <p class="hint" style="margin-bottom:0">1 troy ounce = 31.1034768 grams, which is heavier than a kitchen-scale (avoirdupois) ounce of about 28.35 g. Intermediate numbers are rounded for display; the calculation keeps full precision, so the final figure is exactly the one shown in the results.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. IS THIS PRICE FAIR? ===================== -->
+<section class="page-section" id="checker" aria-labelledby="checker-h">
+  <h2 id="checker-h"><svg class="section-icon" width="28" height="28" aria-hidden="true"><use href="#i-scale"/></svg>"Is this price fair?" checker</h2>
+  <p>Enter a dealer's asking price and see how it compares with the metal inside. This won't tell you whether to buy. It shows you what you're paying for, so you can compare dealers on equal terms.</p>
+
+  <div class="grid-2">
+    <form class="card" id="check-form" novalidate onsubmit="return false">
+      <div class="field">
+        <label for="ask">Dealer's asking price per coin (<span class="cur-code">USD</span>)</label>
+        <input type="text" id="ask" inputmode="decimal" autocomplete="off" aria-describedby="ask-err ask-hint">
+        <p class="hint" id="ask-hint">The <button type="button" class="term" data-term="ask">ask</button> price is what the dealer charges you. Include shipping or fees if you want an all-in comparison.</p>
+        <p class="err" id="ask-err" role="alert"></p>
+      </div>
+
+      <fieldset>
+        <legend>Coin metal content and spot price</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="csource" value="calc" checked> Use the coin and spot price from the calculator</label>
+          <label class="option"><input type="radio" name="csource" value="manual"> Enter them myself</label>
+        </div>
+      </fieldset>
+
+      <div id="csource-calc" class="notice" aria-live="polite"></div>
+
+      <div id="csource-manual" hidden>
+        <div class="field">
+          <label for="c-pure">Pure metal content per coin (troy oz)</label>
+          <input type="text" id="c-pure" inputmode="decimal" autocomplete="off" aria-describedby="c-pure-err c-pure-hint">
+          <p class="hint" id="c-pure-hint">For example, 1 for a coin that contains one troy ounce of pure metal, or 0.1 for a tenth-ounce coin.</p>
+          <p class="err" id="c-pure-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="c-spot">Spot price per troy ounce (<span class="cur-code">USD</span>) <span class="example-tag" id="c-spot-tag">Example value</span></label>
+          <input type="text" id="c-spot" inputmode="decimal" autocomplete="off" aria-describedby="c-spot-err c-spot-hint">
+          <p class="hint" id="c-spot-hint">Example only. Enter today's spot price.</p>
+          <p class="err" id="c-spot-err" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="c-qty">Quantity</label>
+        <input type="text" id="c-qty" inputmode="numeric" autocomplete="off" value="1" aria-describedby="c-qty-err">
+        <p class="err" id="c-qty-err" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="bid">Dealer buyback price per coin (optional)</label>
+        <input type="text" id="bid" inputmode="decimal" autocomplete="off" aria-describedby="bid-err bid-hint">
+        <p class="hint" id="bid-hint">The <button type="button" class="term" data-term="buyback">buyback (bid) price</button> is what the same dealer would pay <em>you</em> for the same coin today. Many dealers publish it or will tell you if you ask.</p>
+        <p class="err" id="bid-err" role="alert"></p>
+      </div>
+    </form>
+
+    <div>
+      <div class="card results" id="check-results" aria-live="polite">
+        <h3 style="margin-top:0">Premium over melt value</h3>
+        <p class="big-figure" id="ck-prem-pct">—</p>
+        <p id="ck-band" hidden><span class="chip" id="ck-band-label"></span> <span class="hint" id="ck-band-note"></span></p>
+        <dl class="result-list">
+          <dt>Melt value per coin</dt><dd id="ck-melt">—</dd>
+          <dt>Premium per coin</dt><dd id="ck-prem">—</dd>
+          <dt>Price per troy oz of pure metal</dt><dd id="ck-ppo">—</dd>
+          <dt>Total you'd pay (<span id="ck-qty-label">1 coin</span>)</dt><dd id="ck-total">—</dd>
+          <dt>Total melt value</dt><dd id="ck-total-melt">—</dd>
+          <dt>Total premium</dt><dd id="ck-total-prem">—</dd>
+        </dl>
+        <div id="ck-spread-block" hidden>
+          <h3>Buy/sell spread</h3>
+          <dl class="result-list">
+            <dt>Spread per coin (ask − bid)</dt><dd id="ck-spread">—</dd>
+            <dt>Spread as % of asking price</dt><dd id="ck-spread-pct">—</dd>
+            <dt>Buyback vs. melt value</dt><dd id="ck-bid-vs-melt">—</dd>
+          </dl>
+          <p class="hint">If you bought and immediately sold back, this is roughly what you'd lose. Prices would need to rise by about this much just for you to break even.</p>
+        </div>
+        <p id="ck-note" class="hint"></p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">What might the premium cover?</h3>
+        <ul>
+          <li><strong>Making the coin:</strong> design, striking and quality control at the mint.</li>
+          <li><strong>Getting it to you:</strong> wholesale distributors, shipping, insurance and secure handling.</li>
+          <li><strong>Running the business:</strong> staff, rent, card fees, and the dealer's profit.</li>
+        </ul>
+        <h4>Why premiums differ</h4>
+        <ul>
+          <li><strong>Size:</strong> smaller coins (such as 1/10 oz) usually carry a higher <em>percentage</em> premium than 1 oz coins, because they cost almost as much to make and handle.</li>
+          <li><strong>Finish:</strong> <button type="button" class="term" data-term="proof">proof</button> and special-finish coins cost more to make.</li>
+          <li><strong>Demand:</strong> premiums can widen when demand is high, even if spot doesn't move.</li>
+          <li><strong>Payment method:</strong> paying by card vs. bank transfer can change the price.</li>
+          <li><strong>Who made it:</strong> government-minted coins vs. privately minted <button type="button" class="term" data-term="round">rounds</button>; rounds often carry lower premiums.</li>
+        </ul>
+        <p class="notice"><strong>Premiums vary.</strong> They differ by dealer, product, quantity, payment method (card vs. bank transfer, for example) and market conditions. A single number can't tell you whether a price is right for you. A useful habit is to compare the same coin at several established dealers, including shipping and fees, and to check each dealer's buyback price too.</p>
+        <p class="hint"><strong>Illustrative only, not current market data:</strong> widely traded one-ounce bullion coins have often sold for a premium in roughly the single-digit to low double-digit percentage range over melt, while small fractional coins, proof coins and collector coins can be much higher. Real premiums at any moment can fall outside this range.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Why you usually can't sell for what you paid</h3>
+        <p>Dealers buy at one price (the <button type="button" class="term" data-term="bid">bid</button>) and sell at a higher one (the <button type="button" class="term" data-term="ask">ask</button>). The gap is the <button type="button" class="term" data-term="spread">spread</button>, and it pays for the dealer's costs and risk. If you bought a coin and sold it straight back, you'd normally get less than you paid. The price of the metal would have to rise by about the size of the spread before you broke even. That's why asking about buyback prices <em>before</em> you buy is useful.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4. BULLION VS. COLLECTIBLE COINS ===================== -->
+<section class="page-section" id="collector" aria-labelledby="coll-h">
+  <h2 id="coll-h"><svg class="section-icon" width="28" height="28" aria-hidden="true"><use href="#i-gem"/></svg>Bullion vs. Collectible Coins</h2>
+  <p>Some coins are worth more than their metal plus a normal premium. That extra is called <button type="button" class="term" data-term="numismatic">numismatic</button> (collector) value. It depends on what collectors want, not on the metal. Open each card to read more.</p>
+
+  <div class="grid-2">
+    <div>
+      <details class="card xcard" open>
+        <summary><h3>Bullion coins</h3></summary>
+        <p>A modern <button type="button" class="term" data-term="bullion">bullion</button> coin is valued mainly for its metal content. It's made in large numbers to hold metal, so it usually trades near melt value plus a premium.</p>
+        <p>Most worn, common old silver coins (often called <button type="button" class="term" data-term="junk">"junk silver"</button>, like many pre-1965 US dimes, quarters and half dollars) are also valued mostly for their silver content. That's why they tend to trade close to melt.</p>
+      </details>
+
+      <details class="card xcard">
+        <summary><h3>Numismatic (collectible) coins</h3></summary>
+        <p>These may be worth far more than melt value, because collectors are paying for the coin itself rather than the metal. Common reasons:</p>
+        <ul>
+          <li><strong>Rarity and <button type="button" class="term" data-term="mintage">mintage</button>.</strong> How many were made, and how many survive today. Fewer coins can mean more collectors competing for each one.</li>
+          <li><strong>Condition and grade.</strong> Collectors describe condition on the <button type="button" class="term" data-term="sheldon">Sheldon scale</button> from 1 to 70. Roughly: 1–3 is worn almost smooth, 4–10 is well worn but identifiable, 12–45 shows light to moderate wear, 50–58 has only slight wear on the highest points, and 60–70 ("Mint State" or "Proof") has no wear from circulation, with 70 meaning flawless even under magnification. Small steps up the scale near the top can mean big jumps in price.</li>
+          <li><strong>Third-party grading and certification.</strong> A <button type="button" class="term" data-term="slab">slabbed</button> coin has been graded by an independent grading company and sealed in a plastic holder. Grading costs money (fees plus shipping and insurance), and that cost is part of what you're paying for. Grading is still expert opinion: the same coin can get different grades from different graders.</li>
+          <li><strong>Key dates, <button type="button" class="term" data-term="mintmark">mint marks</button> and errors.</strong> The same design can be common in one year or from one mint, and scarce from another. Genuine minting errors can also attract collectors.</li>
+          <li><strong>Historical significance and collector demand.</strong> First-year designs, commemoratives and coins with a story can attract extra interest. Tastes change: a coin is only worth a high price if someone wants to pay it when you sell.</li>
+          <li><strong>Eye appeal.</strong> Two coins with the same grade can sell for different prices because of attractive toning, strong lustre or a sharp strike.</li>
+        </ul>
+      </details>
+
+      <details class="card xcard" open>
+        <summary><h3>Beginner cautions</h3></summary>
+        <ul>
+          <li>Collectible value is subjective and harder to resell at a "fair" price than bullion.</li>
+          <li>Be cautious of heavily advertised "limited edition" or "commemorative" products priced far above melt value. Ask what you could sell them back for.</li>
+          <li><strong>Never clean a coin.</strong> It can destroy collector value.</li>
+          <li>Counterfeits exist. Buy from established, reputable sellers and learn basic checks (weight, dimensions, magnet test, with its limits). See <a href="#counterfeits">Authenticity and counterfeits</a>.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div>
+      <div class="card" aria-labelledby="demo-h">
+        <h3 id="demo-h" style="margin-top:0">Mini-demo: how condition and rarity can move value</h3>
+        <p class="notice warn" style="margin-top:0"><strong>Hypothetical illustration, not real prices.</strong> The coin and all numbers below are made up to show the idea.</p>
+        <p>Imagine a coin with a melt value of <strong id="demo-melt">—</strong>.</p>
+        <div class="field">
+          <label for="demo-grade">Condition (Sheldon grade): <span id="demo-grade-out">20</span>, <span id="demo-grade-name"></span></label>
+          <input type="range" id="demo-grade" min="1" max="70" step="1" value="20" aria-describedby="demo-grade-name">
+        </div>
+        <label class="switch"><input type="checkbox" id="demo-rare"> Rare date (only a few were made)</label>
+        <div aria-live="polite" style="margin-top:1rem">
+          <p style="margin:0">Hypothetical value: <span class="big-figure" id="demo-value" style="display:block">—</span></p>
+          <p id="demo-mult" class="hint"></p>
+          <div class="stack" style="height:32px" role="img" id="demo-bar" aria-label="">
+            <div class="seg-melt" id="demo-bar-melt" style="flex:1">Melt</div>
+            <div class="seg-collector" id="demo-bar-coll" style="flex:0"></div>
+          </div>
+          <ul class="legend"><li><span class="sw seg-melt" aria-hidden="true"></span>Melt value</li><li><span class="sw seg-collector" aria-hidden="true"></span>Premium + collector value</li></ul>
+        </div>
+        <p class="hint">Notice how the common-date coin stays close to its metal value at every grade, while the rare-date coin can move far away from melt as condition improves. Real collector prices depend on the specific coin and the market at the time.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0" id="counterfeits">Authenticity and counterfeits</h3>
+        <p>Counterfeits exist for every kind of coin and bar: bullion, collector coins and slabbed coins too, since fake holders exist as well. Buy from established, reputable sellers with clear return policies, and be cautious of prices that seem well below everyone else's.</p>
+        <p>Basic checks you can learn:</p>
+        <ul>
+          <li><strong>Weight:</strong> compare with the official specification using an accurate scale (to 0.01 g if possible).</li>
+          <li><strong>Dimensions:</strong> check diameter and thickness with calipers. Some fakes match the weight but not the size, or the other way round.</li>
+          <li><strong>Magnet test:</strong> gold and silver aren't magnetic, so a coin that sticks to a strong magnet is a red flag. <em>Its limit:</em> many fakes use non-magnetic metals such as copper or tungsten, so passing the test proves very little.</li>
+        </ul>
+        <p>No single home test is conclusive. For valuable pieces, a reputable dealer or professional testing (for example, X-ray fluorescence) can help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. QUIZ ===================== -->
+<section class="page-section" id="quiz" aria-labelledby="quiz-h">
+  <h2 id="quiz-h"><svg class="section-icon" width="28" height="28" aria-hidden="true"><use href="#i-quiz"/></svg>Beginner quiz → personalized tips</h2>
+  <p id="quiz-intro">Eight short questions. Your answers are only used to pick which explanations are most relevant to you. They never decide what you should buy or how much to spend. Answers stay on this device.</p>
+
+  <div class="card" id="quiz-card">
+    <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" id="quiz-progress"><div id="quiz-progress-bar"></div></div>
+    <p class="hint" id="quiz-step-label" aria-live="polite"></p>
+    <form id="quiz-form" onsubmit="return false">
+      <fieldset id="quiz-fieldset">
+        <legend id="quiz-question" style="font-size:1.2rem"></legend>
+        <p class="hint" id="quiz-q-hint"></p>
+        <div class="options" id="quiz-options"></div>
+        <div class="feedback" id="quiz-feedback" aria-live="polite"></div>
+      </fieldset>
+    </form>
+    <div class="btn-row">
+      <button type="button" class="btn" id="quiz-back">← Back</button>
+      <button type="button" class="btn btn-primary" id="quiz-next">Next →</button>
+    </div>
+    <p class="hint"><button type="button" class="linklike" id="quiz-clear">Clear my answers</button>. This removes any answers saved in this browser.</p>
+  </div>
+
+  <div id="quiz-results" hidden tabindex="-1" aria-labelledby="results-h">
+    <h3 id="results-h" style="font-size:1.4rem">Your personalized tips</h3>
+    <p class="disclaimer" role="note">Educational information only, not financial, tax, or legal advice. Prices and premiums change constantly; verify with current sources and consider consulting a qualified professional.</p>
+    <p class="hint">These tips were chosen by simple rules based on your answers. Next to each one you'll see why it was picked. None of them is a recommendation to buy anything.</p>
+    <div id="tips-out"></div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="quiz-retake">Retake quiz</button>
+      <button type="button" class="btn btn-primary" id="quiz-print">Print / save my tips</button>
+      <button type="button" class="btn" id="quiz-clear-2">Clear my answers</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. GLOSSARY ===================== -->
+<section class="page-section" id="glossary" aria-labelledby="gloss-h">
+  <h2 id="gloss-h"><svg class="section-icon" width="28" height="28" aria-hidden="true"><use href="#i-book"/></svg>Glossary</h2>
+  <div class="field" style="max-width:480px">
+    <label for="gloss-search">Search terms</label>
+    <input type="search" id="gloss-search" placeholder="e.g. spread, karat, proof" autocomplete="off" aria-describedby="gloss-count">
+    <p class="hint" id="gloss-count" aria-live="polite"></p>
+  </div>
+  <dl class="gloss-list" id="gloss-list"></dl>
+</section>
+
+</main>
+
+<footer>
+  <div class="inner">
+    <p class="disclaimer" role="note">Educational information only, not financial, tax, or legal advice. Prices and premiums change constantly; verify with current sources and consider consulting a qualified professional.</p>
+    <p><strong>Spot prices from Gold API (gold-api.com).</strong> Spot price, not a dealer price. Data may contain errors; verify before relying on it. Live prices are in US dollars and are refreshed about once a minute while this page is open. If they can't be loaded, or you choose "My own price", the app uses the spot prices you enter (or clearly labeled example values).</p>
+    <p>Privacy: everything you type stays in your browser and is never sent anywhere. The only network request this page makes is fetching the three spot prices from Gold API, and that request contains nothing you entered. Quiz answers may be saved in this browser's local storage so you can come back to them. You can delete them at any time with "Clear my answers".</p>
+    <p class="hint">Coin Sense is not a store and doesn't sell anything. "Estimated dealer price" ranges are illustrative, chosen by the app author, not market data; each dealer sets its own price on its own website. Coin specifications are taken from published mint specifications. Please double-check them against the issuing mint before relying on them.</p>
+  </div>
+</footer>
+
+<div id="term-pop" role="dialog" aria-modal="false" aria-labelledby="term-pop-title" hidden>
+  <strong id="term-pop-title"></strong>
+  <div id="term-pop-body"></div>
+  <p style="margin:.5rem 0 0"><a href="#glossary" id="term-pop-link">See the glossary</a> · <button type="button" class="linklike" id="term-pop-close">Close</button></p>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   PURE LOGIC (no DOM access). Kept separate so it can be tested in Node.
+   BEGIN PURE
+   ===================================================================== */
+var GRAMS_PER_TROY_OZ = 31.1034768;
+
+/** Parse a user-typed number. Returns null for empty, NaN for invalid. */
+function parseNum(raw) {
+  if (raw === null || raw === undefined) return null;
+  var s = String(raw).trim().replace(/[,\s]/g, "");
+  if (s === "") return null;
+  if (!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)) return NaN;
+  return Number(s);
+}
+
+/** Convert a weight to troy ounces. unit: "g" or "ozt". */
+function toTroyOz(value, unit) {
+  return unit === "g" ? value / GRAMS_PER_TROY_OZ : value;
+}
+/** Convert troy ounces to grams. */
+function troyOzToGrams(oz) { return oz * GRAMS_PER_TROY_OZ; }
+
+/** Pure metal content (troy oz) = gross weight (troy oz) × purity. */
+function pureContentOz(grossOz, purity) { return grossOz * purity; }
+
+/** melt value = gross weight (troy oz) × purity × spot price */
+function meltValue(grossOz, purity, spot) { return grossOz * purity * spot; }
+
+/** premiumPct = (price − melt) / melt × 100 */
+function premiumPct(price, melt) {
+  if (!(melt > 0)) return NaN;
+  return (price - melt) / melt * 100;
+}
+
+/** spread = ask − bid; pct is expressed relative to the ask price. */
+function spread(ask, bid) {
+  var amount = ask - bid;
+  return { amount: amount, pct: ask > 0 ? amount / ask * 100 : NaN };
+}
+
+/** Price paid per troy ounce of pure metal. */
+function pricePerPureOz(price, pureOz) { return pureOz > 0 ? price / pureOz : NaN; }
+
+/** Purity conversions */
+function decimalToPercent(d) { return d * 100; }
+function decimalToKarat(d) { return d * 24; }
+function karatToDecimal(k) { return k / 24; }
+
+/**
+ * Parse purity typed as decimal (0.999), percent (99.9 / 99.9%) or karat (22 / 22k).
+ * A trailing "%" or "k"/"kt"/"karat"/"carat" overrides `mode`.
+ * Returns { empty } | { error } | { value (decimal 0–1), mode }.
+ */
+function parsePurity(raw, mode) {
+  var s = String(raw === undefined || raw === null ? "" : raw).trim().toLowerCase().replace(/\s+/g, "");
+  if (s === "") return { empty: true };
+  var m;
+  if ((m = s.match(/^(.*?)(k|kt|karat|carat|ct)$/))) { mode = "karat"; s = m[1]; }
+  else if ((m = s.match(/^(.*?)%$/))) { mode = "percent"; s = m[1]; }
+  var n = parseNum(s);
+  if (n === null || isNaN(n)) return { error: "Please enter a number, such as 0.999, 99.9% or 22k." };
+  if (n <= 0) return { error: "Purity must be greater than 0." };
+  if (mode === "karat") {
+    if (n > 24) return { error: "Karat goes from 0 to 24 (24k is pure gold)." };
+    return { value: karatToDecimal(n), mode: mode };
+  }
+  if (mode === "percent") {
+    if (n > 100) return { error: "A percentage must be between 0 and 100%." };
+    return { value: n / 100, mode: mode };
+  }
+  if (n > 1) {
+    var hint = n <= 100 ? " Did you mean " + n + "%? Add a % sign or switch the dropdown to %." : "";
+    return { error: "As a decimal, purity must be between 0 and 1 (e.g. 0.999)." + hint };
+  }
+  return { value: n, mode: "decimal" };
+}
+
+/** Round to at most `dp` decimals and drop trailing zeros. */
+function trimNum(n, dp) {
+  if (!isFinite(n)) return "—";
+  var s = n.toFixed(dp);
+  if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  return s;
+}
+
+/** Express a decimal purity in the given mode, as text for an input. */
+function formatPurity(d, mode) {
+  if (mode === "percent") return trimNum(decimalToPercent(d), 3) + "%";
+  if (mode === "karat") return trimNum(decimalToKarat(d), 2) + "k";
+  return trimNum(d, 4);
+}
+
+/**
+ * Hypothetical collector-value illustration. NOT real prices.
+ * Common-date coin: stays near melt (≈1.05× at grade 1, up to ≈2× at grade 70).
+ * Rare-date coin: ≈3× melt at grade 1, rising steeply to ≈200× melt at grade 70.
+ */
+function hypotheticalCoinValue(melt, grade, rare) {
+  var g = Math.min(70, Math.max(1, grade));
+  var f = Math.pow((g - 1) / 69, 3);
+  var mult = rare ? 3 + 197 * f : 1.05 + 0.95 * f;
+  return melt * mult;
+}
+
+/* ---------- v2: catalog estimates and live spot data (pure) ---------- */
+
+/** Illustrative dealer-price range: melt × (1 + low) to melt × (1 + high). null if no numeric range. */
+function estimateRange(melt, range) {
+  if (!(melt > 0) || !isFinite(melt) || !range || typeof range.low !== "number" || typeof range.high !== "number") return null;
+  return { low: melt * (1 + range.low), high: melt * (1 + range.high) };
+}
+
+/**
+ * Round an estimate so it doesn't look more precise than it is.
+ * Gold and platinum: nearest whole unit (dollar). Silver: nearest 0.10 under 100, else nearest whole unit.
+ * Returns { value, decimals } where decimals is how many fraction digits to show.
+ */
+function roundEstimate(n, metal) {
+  if (!isFinite(n)) return { value: NaN, decimals: 0 };
+  if (metal === "silver" && Math.abs(n) < 100) return { value: Math.round(n * 10) / 10, decimals: 2 };
+  return { value: Math.round(n), decimals: 0 };
+}
+
+/**
+ * Validate one Gold API response (untrusted input). Returns { price, updatedMs } or null.
+ * price must be a finite number > 0 (USD per troy oz); updatedAt must parse and not be far in the future.
+ */
+function validateSpotQuote(data, symbol, nowMs) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  var price = data.price;
+  if (typeof price !== "number" || !isFinite(price) || price <= 0 || price > 1e7) return null;
+  if (symbol && typeof data.symbol === "string" && data.symbol.toUpperCase() !== symbol) return null;
+  if (typeof data.currency === "string" && data.currency.toUpperCase() !== "USD") return null;
+  if (typeof data.updatedAt !== "string" || data.updatedAt.length > 40) return null;
+  var t = Date.parse(data.updatedAt);
+  if (!isFinite(t)) return null;
+  if (typeof nowMs === "number" && t - nowMs > 10 * 60 * 1000) return null; /* more than 10 min in the future: reject */
+  return { price: price, updatedMs: t };
+}
+
+var SPOT_LIVE_MAX_MS = 5 * 60 * 1000;     /* under 5 minutes old: "Live" */
+var SPOT_DELAYED_MAX_MS = 15 * 60 * 1000; /* 5–15 minutes: "Delayed"; older: "Stale" */
+/** "live" | "delayed" | "stale" from a data timestamp. */
+function spotFreshness(updatedMs, nowMs) {
+  if (!isFinite(updatedMs) || !isFinite(nowMs)) return "stale";
+  var age = Math.max(0, nowMs - updatedMs);
+  if (age < SPOT_LIVE_MAX_MS) return "live";
+  if (age <= SPOT_DELAYED_MAX_MS) return "delayed";
+  return "stale";
+}
+
+/** Catalog filter. entry = { metal, region: "US"|"World", pre1965: bool }. */
+function coinMatchesFilter(entry, filter) {
+  switch (filter) {
+    case "gold": return entry.metal === "gold";
+    case "silver": return entry.metal === "silver";
+    case "us": return entry.region === "US";
+    case "world": return entry.region === "World";
+    case "pre1965": return !!entry.pre1965;
+    default: return true;
+  }
+}
+
+/** Plain-language Sheldon grade bands (simplified). */
+function sheldonName(g) {
+  if (g <= 1) return "Poor: barely identifiable";
+  if (g === 2) return "Fair: very heavily worn";
+  if (g === 3) return "About Good: heavily worn";
+  if (g <= 7) return "Good: worn, main design visible";
+  if (g <= 11) return "Very Good: well worn, some detail";
+  if (g <= 19) return "Fine: moderate, even wear";
+  if (g <= 39) return "Very Fine: light to moderate wear";
+  if (g <= 49) return "Extremely Fine: light wear on high points";
+  if (g <= 59) return "About Uncirculated: traces of wear";
+  if (g <= 69) return "Mint State: no wear from circulation";
+  return "Mint State 70: flawless under magnification";
+}
+
+/* ---------- Quiz tips: readable rules mapping answers → tips ---------- */
+var TIPS = {
+  spotPremium:  { group: "Before you buy", title: "Know the difference between spot price and premium",
+                  body: "Spot is the market price of raw metal; the premium is what's added on top. Work out a coin's melt value first, then you can see exactly how much of the price is premium.", link: "#calculator", linkText: "Open the melt calculator" },
+  meltReview:   { group: "Before you buy", title: "Take another look at melt value",
+                  body: "Melt value is just the pure metal content multiplied by the spot price. It doesn't include the dealer's premium or any collector value. Try a coin in the calculator and open \"Show the math\" to see each step.", link: "#calculator", linkText: "Try the calculator" },
+  noRush:       { group: "Before you buy", title: "There's no need to rush",
+                  body: "If you're mainly curious, you can learn a lot without buying anything: compare a few coins in the calculator, read dealer price lists, and get comfortable with the terms first.", link: "#glossary", linkText: "Browse the glossary" },
+  collectibles: { group: "Before you buy", title: "Collector coins need much more expertise",
+                  body: "With collector coins, price depends on grade, rarity and demand, which take time to learn to judge. Grading is opinion-based, and certified coins include grading fees. Many collectors study a series for a long time before paying big premiums.", link: "#collector", linkText: "Read about collector value" },
+  gift:         { group: "Before you buy", title: "Gift coins: know what the extra pays for",
+                  body: "Presentation boxes, proof finishes and special editions look lovely but often carry much higher premiums than plain bullion coins. That's fine if you value the presentation; just check the melt value so you know how much of the price is metal.", link: "#checker", linkText: "Check a price" },
+  fractional:   { group: "When comparing prices", title: "Small coins usually cost more per ounce",
+                  body: "Fractional coins (like 1/10 oz) cost nearly as much to make and handle as larger ones, so their premium as a percentage is usually higher. Compare prices per troy ounce of pure metal, not just price per coin, to see the difference.", link: "#checker", linkText: "Compare price per ounce",
+                  link2: "#catalog", link2Text: "See 1 oz and fractional Gold Eagles side by side in the catalog" },
+  compare:      { group: "When comparing prices", title: "Compare several dealers on the same coin",
+                  body: "Look up the same coin at a few established dealers and compare the total cost, including shipping, insurance and payment fees. Premiums vary by dealer, quantity and payment method.", link: "#checker", linkText: "Use the price checker",
+                  link2: "#catalog", link2Text: "Find dealer links in the coin catalog" },
+  buyback:      { group: "When comparing prices", title: "Ask about buyback prices before you buy",
+                  body: "The buyback (bid) price is what a dealer would pay you. The gap between buying and selling prices (the spread) means you usually can't sell straight away for what you paid.", link: "#checker", linkText: "See how spread works" },
+  silverBulk:   { group: "When comparing prices", title: "Silver: premiums and sales tax can matter more",
+                  body: "Because silver is much cheaper per ounce than gold, the premium is often a bigger share of the price. In some places sales tax or VAT applies to silver but not to gold, so check the rules where you live.", link: "#checker", linkText: "Check a silver premium" },
+  counterfeits: { group: "When comparing prices", title: "Learn the basics of spotting counterfeits",
+                  body: "Fakes exist for every kind of coin. Buying from established sellers is the best protection. Learn simple checks (weight, dimensions, the magnet test) and remember their limits.", link: "#counterfeits", linkText: "Read about counterfeits" },
+  storage:      { group: "After you buy", title: "Think about storage and insurance",
+                  body: "Before buying, consider where coins would be kept safely. Options include a home safe, a bank safe-deposit box or a professional vault, and each comes with different costs, access and insurance. Standard home insurance may not cover precious metals fully, so it's worth checking.", link: "#glossary", linkText: "Glossary" },
+  records:      { group: "After you buy", title: "Keep receipts and records",
+                  body: "Keep invoices showing what you bought, when, from whom and for how much. You'll need them for selling, insurance and possibly taxes.", link: "#checker", linkText: "Price checker" },
+  taxes:        { group: "After you buy", title: "Taxes on precious metals vary",
+                  body: "Rules for sales tax, VAT and tax on gains differ between countries, and even between states. Check with a qualified tax professional where you live.", link: "#glossary", linkText: "Glossary" },
+  sellingPlan:  { group: "After you buy", title: "Have an idea of how you'd sell",
+                  body: "Common routes include selling back to a dealer, to another collector, or through an auction. Each has different costs and speeds. Widely recognised coins are usually easier to sell than unusual items.", link: "#checker", linkText: "See the spread explained" }
+};
+
+/* Each rule: when(answers) → true adds the tip. `why` is shown to the user.
+   Rules are listed in priority order; results are capped at MAX_TIPS. */
+var TIP_RULES = [
+  { tip: "spotPremium",  why: "Shown to everyone: it's the foundation.", when: function (a) { return true; } },
+  { tip: "meltReview",   why: "Your knowledge-check answer about melt value suggested a quick refresher.", when: function (a) { return a.kc_melt !== undefined && a.kc_melt !== "a"; } },
+  { tip: "compare",      why: "Shown to everyone: comparing is the best way to judge a price.", when: function (a) { return true; } },
+  { tip: "storage",      why: "You said you don't yet have a safe place to store coins, or you're not sure.", when: function (a) { return a.storage === "no" || a.storage === "unsure"; } },
+  { tip: "buyback",      why: "You haven't thought much yet about how you'd sell, or your knowledge-check answer about selling suggested a refresher.", when: function (a) { return a.selling === "no" || a.selling === "some" || (a.kc_spread !== undefined && a.kc_spread !== "b"); } },
+  { tip: "collectibles", why: "You mentioned collecting as a hobby.", when: function (a) { return a.goal === "collect"; } },
+  { tip: "gift",         why: "You mentioned buying a gift.", when: function (a) { return a.goal === "gift"; } },
+  { tip: "fractional",   why: "With the budget range you picked, smaller coins are often the ones people look at, so per-ounce costs matter.", when: function (a) { return a.budget === "u100" || a.budget === "100-500" || (a.metal === "gold" && a.budget === "500-2000"); } },
+  { tip: "counterfeits", why: "You're newer to buying coins.", when: function (a) { return a.knowledge === "never" || a.knowledge === "read"; } },
+  { tip: "noRush",       why: "Your main goal is learning, or you're not sure yet.", when: function (a) { return a.goal === "learn" || a.goal === "unsure"; } },
+  { tip: "silverBulk",   why: "You're interested in silver.", when: function (a) { return a.metal === "silver" || a.metal === "both"; } },
+  { tip: "sellingPlan",  why: "You said you haven't thought about selling yet.", when: function (a) { return a.selling === "no"; } },
+  { tip: "records",      why: "Shown to everyone.", when: function (a) { return true; } },
+  { tip: "taxes",        why: "Shown to everyone.", when: function (a) { return true; } }
+];
+var MAX_TIPS = 8;
+var ALWAYS_TIPS = ["spotPremium", "compare", "records", "taxes"]; /* always kept, even when capping */
+
+/** Choose tips from answers. Returns [{id, why}] in group order, 5–8 items. */
+function selectTips(answers) {
+  answers = answers || {};
+  var matched = TIP_RULES.filter(function (r) { return r.when(answers); });
+  var always = matched.filter(function (r) { return ALWAYS_TIPS.indexOf(r.tip) >= 0; });
+  var optional = matched.filter(function (r) { return ALWAYS_TIPS.indexOf(r.tip) < 0; });
+  var chosen = always.concat(optional.slice(0, MAX_TIPS - always.length));
+  /* Make sure there are at least 5 tips. */
+  var fillers = ["buyback", "counterfeits", "storage"];
+  for (var i = 0; chosen.length < 5 && i < fillers.length; i++) {
+    if (!chosen.some(function (r) { return r.tip === fillers[i]; })) {
+      chosen.push({ tip: fillers[i], why: "A useful general tip for most beginners." });
+    }
+  }
+  var groupOrder = ["Before you buy", "When comparing prices", "After you buy"];
+  var ruleOrder = TIP_RULES.map(function (r) { return r.tip; });
+  chosen.sort(function (x, y) {
+    var gx = groupOrder.indexOf(TIPS[x.tip].group), gy = groupOrder.indexOf(TIPS[y.tip].group);
+    return gx !== gy ? gx - gy : ruleOrder.indexOf(x.tip) - ruleOrder.indexOf(y.tip);
+  });
+  return chosen.map(function (r) { return { id: r.tip, why: r.why }; });
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { GRAMS_PER_TROY_OZ: GRAMS_PER_TROY_OZ, parseNum: parseNum, toTroyOz: toTroyOz, troyOzToGrams: troyOzToGrams,
+    pureContentOz: pureContentOz, meltValue: meltValue, premiumPct: premiumPct, spread: spread, pricePerPureOz: pricePerPureOz,
+    parsePurity: parsePurity, formatPurity: formatPurity, trimNum: trimNum, hypotheticalCoinValue: hypotheticalCoinValue,
+    sheldonName: sheldonName, selectTips: selectTips, TIPS: TIPS, TIP_RULES: TIP_RULES,
+    estimateRange: estimateRange, roundEstimate: roundEstimate, validateSpotQuote: validateSpotQuote,
+    spotFreshness: spotFreshness, coinMatchesFilter: coinMatchesFilter };
+}
+/* END PURE */
+</script>
+
+<script>
+"use strict";
+/* =====================================================================
+   DATA
+   ===================================================================== */
+
+/*
+ * COIN PRESETS
+ * IMPORTANT: These specifications were compiled from published mint specifications
+ * (US Mint, Royal Canadian Mint, South African Mint/Rand Refinery, Austrian Mint, Royal Mint).
+ * They should be verified against official mint sources before publishing.
+ * Fields (as asked for in the build spec):
+ *   name, metal
+ *   grossWeightGrams  = gross (total) weight in grams, as published by the mint
+ *   purity            = decimal fineness
+ *   fineContentTroyOz = pure metal content. For modern bullion coins this is the
+ *                       mint-STATED content (1, 1/2, 1/4, 1/10 oz). Where no single stated
+ *                       figure is used (old 90% US coins), it's computed as
+ *                       grossWeightGrams × purity ÷ 31.1034768 via computedFineOz().
+ *                       The calculator itself always computes weight × purity (unchanged);
+ *                       this field is shown to the user for reference.
+ *   notes             = short plain-language note shown under the coin picker.
+ * Coins whose specs we weren't confident about have been left out on purpose.
+ */
+function computedFineOz(grams, purity) { return Math.round(grams * purity / GRAMS_PER_TROY_OZ * 1e6) / 1e6; }
+var PRESETS = [
+  { id: "age1",   metal: "gold",     name: "American Gold Eagle, 1 oz",          grossWeightGrams: 33.931, purity: 0.9167, fineContentTroyOz: 1,
+    notes: "22-karat coin: it weighs about 1.09 troy oz in total but contains 1 troy oz of pure gold (mint-stated). The rest is copper and silver alloy for durability." },
+  { id: "age12",  metal: "gold",     name: "American Gold Eagle, 1/2 oz",        grossWeightGrams: 16.966, purity: 0.9167, fineContentTroyOz: 0.5,
+    notes: "22-karat fractional coin; mint-stated content 1/2 troy oz of pure gold. Gross weight includes alloy." },
+  { id: "age14",  metal: "gold",     name: "American Gold Eagle, 1/4 oz",        grossWeightGrams: 8.483,  purity: 0.9167, fineContentTroyOz: 0.25,
+    notes: "22-karat fractional coin; mint-stated content 1/4 troy oz of pure gold. Gross weight includes alloy." },
+  { id: "age110", metal: "gold",     name: "American Gold Eagle, 1/10 oz",       grossWeightGrams: 3.393,  purity: 0.9167, fineContentTroyOz: 0.1,
+    notes: "22-karat fractional coin; mint-stated content 1/10 troy oz of pure gold. Gross weight includes alloy." },
+  { id: "agb1",   metal: "gold",     name: "American Gold Buffalo, 1 oz",        grossWeightGrams: 31.108, purity: 0.9999, fineContentTroyOz: 1,
+    notes: "24-karat (.9999) coin; mint-stated content 1 troy oz of pure gold." },
+  { id: "gml1",   metal: "gold",     name: "Canadian Gold Maple Leaf, 1 oz",     grossWeightGrams: 31.11,  purity: 0.9999, fineContentTroyOz: 1,
+    notes: ".9999 fine; mint-stated content 1 troy oz of pure gold. Some special issues are .99999 and aren't covered here." },
+  { id: "kr1",    metal: "gold",     name: "South African Krugerrand, 1 oz",     grossWeightGrams: 33.93,  purity: 0.9167, fineContentTroyOz: 1,
+    notes: "22-karat coin: it weighs about 1.09 troy oz in total but contains 1 troy oz of pure gold. The rest is mainly copper alloy, which gives it a reddish tone." },
+  { id: "phg1",   metal: "gold",     name: "Austrian Gold Philharmonic, 1 oz",   grossWeightGrams: 31.103, purity: 0.9999, fineContentTroyOz: 1,
+    notes: ".9999 fine; mint-stated content 1 troy oz of pure gold." },
+  { id: "brg1",   metal: "gold",     name: "British Gold Britannia, 1 oz (2013+)", grossWeightGrams: 31.21, purity: 0.9999, fineContentTroyOz: 1,
+    notes: ".9999 fine (2013 onwards); mint-stated content 1 troy oz. Earlier Britannias were 22-karat with a different weight." },
+  { id: "ase1",   metal: "silver",   name: "American Silver Eagle, 1 oz (2021+ design)", grossWeightGrams: 31.103, purity: 0.999, fineContentTroyOz: 1,
+    notes: ".999 fine; mint-stated content 1 troy oz of silver. Pre-2021 coins were listed at 31.101 g." },
+  { id: "sml1",   metal: "silver",   name: "Canadian Silver Maple Leaf, 1 oz",   grossWeightGrams: 31.11,  purity: 0.9999, fineContentTroyOz: 1,
+    notes: ".9999 fine; mint-stated content 1 troy oz of silver." },
+  { id: "phs1",   metal: "silver",   name: "Austrian Silver Philharmonic, 1 oz", grossWeightGrams: 31.103, purity: 0.999, fineContentTroyOz: 1,
+    notes: ".999 fine; mint-stated content 1 troy oz of silver." },
+  { id: "brs1",   metal: "silver",   name: "British Silver Britannia, 1 oz (2013+)", grossWeightGrams: 31.21, purity: 0.999, fineContentTroyOz: 1,
+    notes: ".999 fine (2013 onwards); mint-stated content 1 troy oz. Earlier issues were .958 fine." },
+  { id: "dime90", metal: "silver",   name: "US dime, 90% silver (1964 and earlier)", grossWeightGrams: 2.5, purity: 0.9, fineContentTroyOz: computedFineOz(2.5, 0.9),
+    notes: "Circulating coin, not a bullion coin, so there's no '1 oz'-style stated content. Fine content is computed from weight × purity. Worn coins can weigh slightly less." },
+  { id: "qtr90",  metal: "silver",   name: "US quarter, 90% silver (1964 and earlier)", grossWeightGrams: 6.25, purity: 0.9, fineContentTroyOz: computedFineOz(6.25, 0.9),
+    notes: "Circulating coin; fine content is computed from weight × purity. Worn coins can weigh slightly less." },
+  { id: "half90", metal: "silver",   name: "US half dollar, 90% silver (1964 and earlier)", grossWeightGrams: 12.5, purity: 0.9, fineContentTroyOz: computedFineOz(12.5, 0.9),
+    notes: "Circulating coin; fine content is computed from weight × purity. 1965–1970 Kennedy halves are only 40% silver and are NOT this preset." },
+  { id: "morgan", metal: "silver",   name: "US Morgan dollar (1878–1921)",       grossWeightGrams: 26.73,  purity: 0.9, fineContentTroyOz: computedFineOz(26.73, 0.9),
+    notes: "Circulating coin; fine content is computed from weight × purity. Many Morgans also have collector value above melt." },
+  { id: "ape1",   metal: "platinum", name: "American Platinum Eagle, 1 oz",      grossWeightGrams: 31.120, purity: 0.9995, fineContentTroyOz: 1,
+    notes: ".9995 fine; mint-stated content 1 troy oz of platinum." }
+];
+
+/* EXAMPLE spot prices only: NOT live or current data. Users must enter today's price. */
+var EXAMPLE_SPOT = { gold: 2500, silver: 30, platinum: 1000 };
+
+/*
+ * PREMIUM_BANDS: neutral wording for the "Is this price fair?" checker.
+ * ILLUSTRATIVE ONLY. These thresholds were chosen by the app author to give beginners
+ * rough context; they are NOT an industry standard and NOT current market data.
+ * Edit the numbers here to change them everywhere. Bands are checked in order;
+ * a premium (in % over melt) falls in the first band whose maxPct it doesn't exceed.
+ */
+var PREMIUM_BANDS = [
+  { id: "close",    maxPct: 5,        label: "Close to melt",
+    note: "The asking price is near the metal value." },
+  { id: "moderate", maxPct: 20,       label: "Moderate premium",
+    note: "A noticeable amount above the metal value. Compare the same coin at several reputable dealers." },
+  { id: "high",     maxPct: Infinity, label: "High premium: find out why",
+    note: "Is it a collectible, a proof, or a small (fractional) coin? Ask the dealer what you're paying extra for, and what they'd pay to buy it back." }
+];
+function premiumBand(pct) {
+  if (pct === null || isNaN(pct) || pct < 0) return null;
+  for (var i = 0; i < PREMIUM_BANDS.length; i++) if (pct <= PREMIUM_BANDS[i].maxPct) return PREMIUM_BANDS[i];
+  return null;
+}
+
+/*
+ * ESTIMATE_PREMIUM_RANGES: used for the catalog's "Estimated dealer price".
+ * ILLUSTRATIVE ONLY, chosen by the app author, not market data.
+ * low/high are premiums over melt value as fractions (0.03 = 3%). The card shows
+ * melt × (1 + low) to melt × (1 + high), rounded to avoid false precision (see roundEstimate()).
+ * A category with collector: true gets NO numeric range (price depends on date, mint mark and grade).
+ * Each coin's category is set in COIN_CATALOG below.
+ */
+var ESTIMATE_PREMIUM_RANGES = {
+  gold1oz:         { low: 0.03, high: 0.08, label: "1 oz gold bullion coin" },
+  platinum1oz:     { low: 0.03, high: 0.08, label: "1 oz platinum bullion coin" },
+  silver1oz:       { low: 0.10, high: 0.30, label: "1 oz silver bullion coin (silver premiums are higher in percent)" },
+  goldHalfQuarter: { low: 0.06, high: 0.15, label: "1/2 and 1/4 oz gold coin" },
+  goldTenth:       { low: 0.15, high: 0.35, label: "1/10 oz gold coin" },
+  silver90:        { low: 0.05, high: 0.25, label: "US 90% silver coin" },
+  collector:       { collector: true, label: "Collector coin",
+                     note: "Collector coin: price depends on date, mint mark and grade." }
+};
+
+/*
+ * COIN_CATALOG: display data for the catalog cards, keyed by PRESETS id.
+ * The specs themselves stay in PRESETS (unchanged). region drives the US/World filters,
+ * pre1965 the "Pre-1965" filter; emblem/face are for the simple original SVG illustration.
+ */
+var COIN_CATALOG = {
+  age1:   { country: "United States", region: "US", category: "gold1oz", emblem: "eagle", face: "1 oz" },
+  age12:  { country: "United States", region: "US", category: "goldHalfQuarter", emblem: "eagle", face: "1/2 oz" },
+  age14:  { country: "United States", region: "US", category: "goldHalfQuarter", emblem: "eagle", face: "1/4 oz" },
+  age110: { country: "United States", region: "US", category: "goldTenth", emblem: "eagle", face: "1/10 oz" },
+  agb1:   { country: "United States", region: "US", category: "gold1oz", emblem: "star", face: "1 oz" },
+  gml1:   { country: "Canada", region: "World", category: "gold1oz", emblem: "leaf", face: "1 oz" },
+  kr1:    { country: "South Africa", region: "World", category: "gold1oz", emblem: "star", face: "1 oz" },
+  phg1:   { country: "Austria", region: "World", category: "gold1oz", emblem: "lyre", face: "1 oz" },
+  brg1:   { country: "United Kingdom · 2013+", region: "World", category: "gold1oz", emblem: "shield", face: "1 oz" },
+  ase1:   { country: "United States · 2021+", region: "US", category: "silver1oz", emblem: "eagle", face: "1 oz" },
+  sml1:   { country: "Canada", region: "World", category: "silver1oz", emblem: "leaf", face: "1 oz" },
+  phs1:   { country: "Austria", region: "World", category: "silver1oz", emblem: "lyre", face: "1 oz" },
+  brs1:   { country: "United Kingdom · 2013+", region: "World", category: "silver1oz", emblem: "shield", face: "1 oz" },
+  dime90: { country: "United States · 1964 and earlier", region: "US", category: "silver90", pre1965: true, emblem: "wreath", face: "10¢" },
+  qtr90:  { country: "United States · 1964 and earlier", region: "US", category: "silver90", pre1965: true, emblem: "wreath", face: "25¢" },
+  half90: { country: "United States · 1964 and earlier", region: "US", category: "silver90", pre1965: true, emblem: "wreath", face: "50¢" },
+  morgan: { country: "United States · 1878–1921", region: "US", category: "collector", pre1965: true, emblem: "star", face: "$1" },
+  ape1:   { country: "United States", region: "US", category: "platinum1oz", emblem: "eagle", face: "1 oz" }
+};
+
+/*
+ * COIN_LINKS: trusted outbound links per coin, copied exactly from verified-links.json
+ * (checked by the app owner). Do not add URLs here that aren't in that file.
+ */
+var COIN_LINKS = {
+  age1: [{ label: "U.S. Mint", url: "https://www.usmint.gov/coins-precious-metal-coins/bullion-coin-programs/" },
+         { label: "JM Bullion", url: "https://www.jmbullion.com/1-oz-american-gold-eagle/" },
+         { label: "APMEX", url: "https://www.apmex.com/product/1/1-oz-american-gold-eagle-coin-bu-random-year" }],
+  age12: [{ label: "U.S. Mint", url: "https://www.usmint.gov/coins-precious-metal-coins/bullion-coin-programs/" },
+          { label: "JM Bullion", url: "https://www.jmbullion.com/1-2-oz-american-gold-eagle/" }],
+  age14: [{ label: "U.S. Mint", url: "https://www.usmint.gov/coins-precious-metal-coins/bullion-coin-programs/" },
+          { label: "JM Bullion", url: "https://www.jmbullion.com/1-4-oz-american-gold-eagle/" }],
+  age110: [{ label: "U.S. Mint", url: "https://www.usmint.gov/coins-precious-metal-coins/bullion-coin-programs/" },
+           { label: "JM Bullion", url: "https://www.jmbullion.com/1-10-oz-american-gold-eagle/" }],
+  agb1: [{ label: "U.S. Mint", url: "https://www.usmint.gov/coins-precious-metal-coins/bullion-coin-programs/" },
+         { label: "JM Bullion", url: "https://www.jmbullion.com/1-oz-american-gold-buffalo-vy/" }],
+  gml1: [{ label: "Royal Canadian Mint", url: "https://www.mint.ca/en/shop/bullion-products/gold-maple-leaf-bullion-coin" },
+         { label: "JM Bullion", url: "https://www.jmbullion.com/1-oz-canadian-gold-maple-leaf-any-year/" },
+         { label: "APMEX", url: "https://www.apmex.com/product/9/canada-1-oz-gold-maple-leaf-9999-fine-bu-random-year" }],
+  kr1: [{ label: "Rand Refinery", url: "https://www.randrefinery.com/products/" },
+        { label: "JM Bullion", url: "https://www.jmbullion.com/1-oz-south-african-gold-krugerrand/" },
+        { label: "APMEX", url: "https://www.apmex.com/product/62/south-african-1-oz-gold-krugerrand-coin-bu-random-year" }],
+  phg1: [{ label: "Austrian Mint", url: "https://www.muenzeoesterreich.com/en/products/1-ounce-gold-vienna-philharmonic-coin" },
+         { label: "JM Bullion", url: "https://www.jmbullion.com/gold/gold-coins/austrian-gold-philharmonics/1-oz-gold-philharmonics/" }],
+  brg1: [{ label: "Royal Mint", url: "https://www.royalmint.com/shop/monarch/queen-elizabeth-ii/1-oz-gold-britannia-bullion-coin/" },
+         { label: "JM Bullion", url: "https://www.jmbullion.com/1-oz-british-gold-britannia-coin-vy/" }],
+  ase1: [{ label: "U.S. Mint", url: "https://www.usmint.gov/coins-precious-metal-coins/bullion-coin-programs/" },
+         { label: "JM Bullion", url: "https://www.jmbullion.com/american-silver-eagle-varied-year/" },
+         { label: "APMEX", url: "https://www.apmex.com/product/23331/1-oz-american-silver-eagle-coin-bu-random-year" }],
+  sml1: [{ label: "Royal Canadian Mint", url: "https://www.mint.ca/en/shop/bullion-products/silver-maple-leaf-bullion-coin" },
+         { label: "JM Bullion", url: "https://www.jmbullion.com/canadian-silver-maple-leaf-varied-year/" }],
+  phs1: [{ label: "Austrian Mint", url: "https://www.muenzeoesterreich.com/en/products/1-ounce-silver-vienna-philharmonic-coin" },
+         { label: "JM Bullion", url: "https://www.jmbullion.com/silver/silver-coins/austrian-silver-philharmonics/" }],
+  brs1: [{ label: "Royal Mint", url: "https://www.royalmint.com/invest/bullion-by-weight/one-ounce-silver-bullion-coins/" },
+         { label: "JM Bullion", url: "https://www.jmbullion.com/1-oz-british-silver-britannia-coin-vy/" }],
+  dime90: [{ label: "PCGS CoinFacts", url: "https://www.pcgs.com/coinfacts/category/half-dimes/roosevelt-dime/98" },
+           { label: "JM Bullion", url: "https://www.jmbullion.com/silver/junk-silver/90-silver/" },
+           { label: "SD Bullion", url: "https://sdbullion.com/silver/junk-silver/90-constitutional-junk-silver" }],
+  qtr90: [{ label: "PCGS CoinFacts", url: "https://www.pcgs.com/coinfacts/category/washington-quarter/112" },
+          { label: "JM Bullion", url: "https://www.jmbullion.com/silver/junk-silver/90-silver/" },
+          { label: "SD Bullion", url: "https://sdbullion.com/silver/junk-silver/90-constitutional-junk-silver" }],
+  half90: [{ label: "PCGS CoinFacts", url: "https://www.pcgs.com/coinfacts/category/half-dollars/franklin-half-dollar-1948-1963/734" },
+           { label: "JM Bullion", url: "https://www.jmbullion.com/silver/junk-silver/90-silver/" },
+           { label: "APMEX", url: "https://www.apmex.com/category/25830/90-silver-coins-rolls-bags-all" }],
+  morgan: [{ label: "PCGS CoinFacts", url: "https://www.pcgs.com/coinfacts/category/morgan-dollars-1878-1921/744" },
+           { label: "NGC Price Guide", url: "https://www.ngccoin.com/price-guide/united-states/dollars/49/" },
+           { label: "APMEX", url: "https://www.apmex.com/category/52007/bulk-silver-dollars" }],
+  ape1: [{ label: "U.S. Mint", url: "https://www.usmint.gov/coins-precious-metal-coins/bullion-coin-programs/" },
+         { label: "JM Bullion", url: "https://www.jmbullion.com/1-oz-american-platinum-eagle-varied/" }]
+};
+
+/*
+ * LIVE SPOT SOURCE: Gold API (https://gold-api.com). Free, no key, CORS enabled, commercial use
+ * allowed, limit 6 requests/second. We make 3 sequential requests per minute while the tab is visible.
+ * This is the ONLY network request the app makes. It carries no user input.
+ */
+var SPOT_API = {
+  name: "Gold API",
+  base: "https://api.gold-api.com/price/",
+  symbols: { gold: "XAU", silver: "XAG", platinum: "XPT" },
+  refreshMs: 60 * 1000,
+  timeoutMs: 8000
+};
+var METALS = ["gold", "silver", "platinum"];
+
+var GLOSSARY = [
+  { id: "spot",     term: "Spot price", def: "The current market price for one troy ounce of raw metal (for large, wholesale trades). It changes constantly during trading hours. Coins are priced as spot plus a premium." },
+  { id: "melt",     term: "Melt value", def: "What the pure precious metal inside a coin is worth at the spot price: pure metal content × spot price. It ignores premiums and collector value." },
+  { id: "premium",  term: "Premium", def: "The amount a dealer charges above melt value. It covers minting, distribution, overhead and profit, and varies by dealer, product, quantity, payment method and market conditions." },
+  { id: "spread",   term: "Spread", def: "The difference between a dealer's selling price (ask) and buying price (bid) for the same item: spread = ask − bid." },
+  { id: "bid",      term: "Bid", def: "The price a dealer will pay to buy an item from you. Also called the buyback price." },
+  { id: "ask",      term: "Ask", def: "The price a dealer asks you to pay when you buy an item from them." },
+  { id: "buyback",  term: "Buyback price", def: "What a dealer will pay you to buy a coin back. It's usually lower than what they sell the same coin for (see spread)." },
+  { id: "troyoz",   term: "Troy ounce", def: "The standard unit for precious metals: exactly 31.1034768 grams. It's about 10% heavier than an ordinary (avoirdupois) ounce of 28.35 g." },
+  { id: "gross",    term: "Gross weight", def: "The total weight of a coin, including any other metals mixed in with the gold or silver." },
+  { id: "pure",     term: "Pure metal content", def: "How much actual gold, silver or platinum is in a coin: gross weight × purity. Also called fine weight or actual gold/silver weight (AGW/ASW)." },
+  { id: "fineness", term: "Fineness (purity)", def: "The share of a coin that is the precious metal, usually written as a decimal like 0.999 (\"three nines\") or 0.9999. 0.999 means 99.9% pure." },
+  { id: "karat",    term: "Karat", def: "A way of expressing gold purity in 24ths. 24k is (nearly) pure gold; 22k is 22/24 = 91.67% gold. Not to be confused with carat, which measures gemstone weight." },
+  { id: "alloy",    term: "Alloy", def: "A mix of metals. Some gold coins are alloyed with copper and/or silver to make them more scratch-resistant. The alloy adds weight but not gold value." },
+  { id: "bullion",  term: "Bullion", def: "Coins, bars or rounds valued mainly for their metal content rather than rarity. Bullion coins are made in large numbers and usually trade near melt value plus a premium." },
+  { id: "numismatic", term: "Numismatic (collector) value", def: "Value above the metal and normal premium that comes from rarity, condition, history and collector demand. Numismatics is the study and collecting of coins." },
+  { id: "proof",    term: "Proof", def: "A specially made coin struck more than once with polished dies, giving a mirror-like background and frosted design. Proofs are made for collectors and usually carry higher premiums. \"Proof\" describes how it was made, not its condition." },
+  { id: "bu",       term: "BU (Brilliant Uncirculated)", def: "A coin that has never been in circulation and shows no wear, with its original mint lustre. Common for bullion coins; generally priced below proofs." },
+  { id: "mintage",  term: "Mintage", def: "The number of coins of a particular type, date and mint that were made. Lower mintage can mean more scarcity, though survival rates and demand matter too." },
+  { id: "mintmark", term: "Mint mark", def: "A small letter or symbol on a coin showing which mint facility struck it (for example, \"S\" for San Francisco on some US coins). The same coin can be common from one mint and scarce from another." },
+  { id: "grade",    term: "Grade", def: "An assessment of a coin's condition. In the US and many other places this uses the Sheldon 1–70 scale. Grading is expert opinion and can vary between graders." },
+  { id: "sheldon",  term: "Sheldon scale", def: "A 1–70 scale for coin condition: 1 is barely identifiable, 60–70 is uncirculated (no wear), and 70 is flawless under magnification." },
+  { id: "slab",     term: "Slabbed coin", def: "A coin that a grading company has graded and sealed in a tamper-evident plastic holder with a label. Grading involves fees, and counterfeit slabs exist too." },
+  { id: "round",    term: "Round vs. coin", def: "A coin is issued by a government mint and has a face value (legal tender). A round looks like a coin but is made by a private mint and has no face value. Rounds often carry lower premiums." },
+  { id: "junk",     term: "Junk silver", def: "Common, worn, older silver coins (such as US dimes, quarters and half dollars dated 1964 and earlier, which are 90% silver) valued mainly for their silver content rather than collector value." },
+  { id: "fractional", term: "Fractional coin", def: "A coin containing less than one troy ounce of metal, such as 1/10, 1/4 or 1/2 oz. These usually have a higher premium per ounce than one-ounce coins." },
+  { id: "counterfeit", term: "Counterfeit", def: "A fake coin made to look genuine. Counterfeits exist for bullion and collector coins, and even for slab holders. Buying from reputable sellers and learning basic checks helps." }
+];
+
+/* Quiz questions. kc_* = optional knowledge checks with feedback. */
+var QUIZ = [
+  { id: "knowledge", q: "How much do you know about buying coins so far?", options: [
+      ["never", "I've never bought any"], ["read", "I've read a little"], ["few", "I've bought a few coins"]] },
+  { id: "goal", q: "What's your main reason for being interested?", options: [
+      ["learn", "Learning and curiosity"], ["hold", "Long-term holding of physical metal"], ["collect", "Collecting as a hobby"], ["gift", "A gift"], ["unsure", "Not sure yet"]] },
+  { id: "budget", q: "Roughly what starting budget range are you thinking about?", hint: "This is only used to pick which explanations are most relevant (for example, how small coins compare on cost per ounce). It will never be used to suggest how much to spend.", options: [
+      ["u100", "Under $100"], ["100-500", "$100–500"], ["500-2000", "$500–2,000"], ["o2000", "Over $2,000"], ["skip", "Prefer not to say"]] },
+  { id: "metal", q: "Which metal are you most curious about?", options: [
+      ["gold", "Gold"], ["silver", "Silver"], ["both", "Both"], ["unsure", "Not sure"]] },
+  { id: "storage", q: "Do you have a safe place to store coins?", options: [
+      ["yes", "Yes"], ["no", "Not yet"], ["unsure", "I'm not sure what counts as safe"]] },
+  { id: "selling", q: "Have you thought about how you'd sell coins later?", options: [
+      ["yes", "Yes, I have a rough idea"], ["some", "A little"], ["no", "Not yet"]] },
+  { id: "kc_melt", knowledge: true, q: "Knowledge check (optional): What is a coin's melt value?", options: [
+      ["a", "The value of the pure metal inside it at the current spot price"], ["b", "The price a dealer charges for it"], ["c", "What a collector would pay for it"]],
+    correct: "a",
+    feedback: { ok: "Correct! Melt value = pure metal content × spot price. A dealer's price is usually higher because of the premium.",
+                no: "Not quite. Melt value is only the metal: pure metal content × spot price. A dealer's price adds a premium, and collectors may pay extra on top for rarity or condition." } },
+  { id: "kc_spread", knowledge: true, q: "Knowledge check (optional): You buy a coin for $110 and the same dealer would buy it back today for $100. What is the $10 difference called?", options: [
+      ["a", "The melt value"], ["b", "The spread"], ["c", "The karat"]],
+    correct: "b",
+    feedback: { ok: "Correct! The spread is ask − bid. It's why you usually can't sell straight back for what you paid.",
+                no: "Not quite. That gap is called the spread (ask − bid). It's why you usually can't sell straight back for what you paid." } }
+];
+
+/* =====================================================================
+   UI CODE (DOM)
+   ===================================================================== */
+var $ = function (id) { return document.getElementById(id); };
+var state = {
+  currency: "USD",
+  metal: "gold",
+  spot: { gold: String(EXAMPLE_SPOT.gold), silver: String(EXAMPLE_SPOT.silver), platinum: String(EXAMPLE_SPOT.platinum) },
+  spotEdited: { gold: false, silver: false, platinum: false },
+  spotMode: { gold: "live", silver: "live", platinum: "live" }, /* "live" | "manual", per metal */
+  unit: "g",
+  calc: null /* last computed calculator result */
+};
+
+/* Latest validated live quotes: { price (USD/troy oz), updatedMs, fetchedMs } or null. */
+var live = { gold: null, silver: null, platinum: null };
+var liveMeta = { loading: true, failed: [], lastAttemptMs: null };
+
+/** Live data can be used only in USD (the app never converts currencies). */
+function liveUsable(metal) { return state.currency === "USD" && live[metal] !== null; }
+/** Where the spot price for a metal comes from right now: "live" | "user" | "example". */
+function spotSource(metal) {
+  if (state.spotMode[metal] === "live" && liveUsable(metal)) return "live";
+  return state.spotEdited[metal] ? "user" : "example";
+}
+/** Spot price as text for an input field. */
+function spotInputValue(metal) { return spotSource(metal) === "live" ? live[metal].price.toFixed(2) : state.spot[metal]; }
+/** Spot price as a number (null if empty/invalid). */
+function effectiveSpot(metal) {
+  if (spotSource(metal) === "live") return live[metal].price;
+  var n = parseNum(state.spot[metal]);
+  return (n === null || isNaN(n) || n < 0) ? null : n;
+}
+function fmtUSD(n) {
+  if (!isFinite(n)) return "—";
+  return new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(n);
+}
+function fmtTime(ms) {
+  var d = new Date(ms), now = new Date();
+  var t = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  return d.toDateString() === now.toDateString() ? t : d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ", " + t;
+}
+/** Only touch the DOM when text actually changes (keeps aria-live quiet). */
+function setText(el, txt) { if (el && el.textContent !== txt) el.textContent = txt; }
+
+function fmtMoney(n) {
+  if (n === null || n === undefined || !isFinite(n)) return "—";
+  try { return new Intl.NumberFormat(undefined, { style: "currency", currency: state.currency }).format(n); }
+  catch (e) { return state.currency + " " + n.toFixed(2); }
+}
+function fmtNum(n, dp) {
+  if (n === null || n === undefined || !isFinite(n)) return "—";
+  return new Intl.NumberFormat(undefined, { minimumFractionDigits: dp, maximumFractionDigits: dp }).format(n);
+}
+function fmtPct(n) {
+  if (!isFinite(n)) return "—";
+  return new Intl.NumberFormat(undefined, { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(n) + "%";
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+/** Mark a field invalid/valid and show an inline message. */
+function setError(inputId, msg) {
+  var el = $(inputId), err = $(inputId + "-err");
+  if (msg) { el.setAttribute("aria-invalid", "true"); if (err) err.textContent = msg; }
+  else { el.removeAttribute("aria-invalid"); if (err) err.textContent = ""; }
+}
+
+/** Validate a non-negative number field. opts: {positive, integer, label}. Returns number | null (empty/invalid). */
+function readNumber(inputId, opts) {
+  opts = opts || {};
+  var v = parseNum($(inputId).value);
+  if (v === null) { setError(inputId, opts.requiredMsg || ""); return null; }
+  if (isNaN(v)) { setError(inputId, "Please enter a number (digits and an optional decimal point)."); return null; }
+  if (v < 0) { setError(inputId, "This can't be negative."); return null; }
+  if (opts.positive && v === 0) { setError(inputId, "This must be greater than 0."); return null; }
+  if (opts.integer && Math.floor(v) !== v) { setError(inputId, "Please enter a whole number."); return null; }
+  setError(inputId, "");
+  return v;
+}
+
+/* ---------- Calculator ---------- */
+function fillPresetSelect() {
+  var sel = $("preset");
+  sel.innerHTML = "";
+  var groups = { gold: "Gold", silver: "Silver", platinum: "Platinum" };
+  Object.keys(groups).forEach(function (m) {
+    var og = document.createElement("optgroup");
+    og.label = groups[m];
+    PRESETS.filter(function (p) { return p.metal === m; }).forEach(function (p) {
+      var o = document.createElement("option"); o.value = p.id; o.textContent = p.name; og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+  var c = document.createElement("option"); c.value = "custom"; c.textContent = "Custom coin (enter your own)"; sel.appendChild(c);
+}
+
+function setMetal(metal) {
+  state.metal = metal;
+  document.querySelector('input[name="metal"][value="' + metal + '"]').checked = true;
+  $("spot").value = spotInputValue(metal);
+  updateSpotTag();
+}
+function updateSpotTag() {
+  var src = spotSource(state.metal);
+  var tag = $("spot-example-tag");
+  tag.textContent = src === "live" ? "Live · Gold API" : (src === "user" ? "Your value" : "Example value");
+  tag.classList.toggle("is-live", src === "live");
+  $("spot-hint-mode").textContent = src === "live" ?
+    "Live spot price from Gold API (spot price, not a dealer price)" :
+    (src === "user" ? "Your own spot price" : "Example only, enter today's spot price");
+  $("spot-use-live").hidden = !(src !== "live" && liveUsable(state.metal));
+}
+
+function applyPreset(id) {
+  var p = PRESETS.find(function (x) { return x.id === id; });
+  if (!p) return;
+  setMetal(p.metal);
+  $("weight").value = state.unit === "g" ? String(p.grossWeightGrams) : trimNum(toTroyOz(p.grossWeightGrams, "g"), 6);
+  $("purity-mode").value = "decimal";
+  $("purity").value = formatPurity(p.purity, "decimal");
+}
+
+/** If the user edits weight/purity so they no longer match the preset, switch to "Custom coin". */
+function checkPresetMatch() {
+  var sel = $("preset");
+  var p = PRESETS.find(function (x) { return x.id === sel.value; });
+  if (!p) return;
+  var w = parseNum($("weight").value);
+  var wG = state.unit === "g" ? w : (w === null ? null : troyOzToGrams(w));
+  var pur = parsePurity($("purity").value, $("purity-mode").value);
+  var weightOk = wG !== null && !isNaN(wG) && Math.abs(wG - p.grossWeightGrams) < 0.0005 * Math.max(1, p.grossWeightGrams) ;
+  var purityOk = pur.value !== undefined && Math.abs(pur.value - p.purity) < 0.00005;
+  if (!weightOk || !purityOk || p.metal !== state.metal) sel.value = "custom";
+}
+
+function computeCalc() {
+  var spot = readNumber("spot", { requiredMsg: "Enter a spot price to see the melt value." });
+  var weight = readNumber("weight", { positive: true });
+  var qty = readNumber("qty", { integer: true, positive: true });
+  var pur = parsePurity($("purity").value, $("purity-mode").value);
+  setError("purity", pur.error || "");
+  var purity = pur.value !== undefined ? pur.value : null;
+
+  // Show all three forms of purity.
+  $("purity-forms").innerHTML = purity === null ? "" :
+    '<span class="chip">' + esc(formatPurity(purity, "decimal")) + ' decimal</span>' +
+    '<span class="chip">' + esc(formatPurity(purity, "percent")) + '</span>' +
+    '<span class="chip">' + esc(trimNum(purity * 24, 2)) + ' karat</span>';
+
+  var r = { spot: spot, weight: weight, unit: state.unit, purity: purity, qty: qty, metal: state.metal };
+  r.grossOz = weight !== null ? toTroyOz(weight, state.unit) : null;
+  r.grossG = r.grossOz !== null ? troyOzToGrams(r.grossOz) : null;
+  r.pureOz = (r.grossOz !== null && purity !== null) ? pureContentOz(r.grossOz, purity) : null;
+  r.pureG = r.pureOz !== null ? troyOzToGrams(r.pureOz) : null;
+  r.meltEach = (r.grossOz !== null && purity !== null && spot !== null) ? meltValue(r.grossOz, purity, spot) : null;
+  r.meltTotal = (r.meltEach !== null && qty !== null) ? r.meltEach * qty : null;
+  state.calc = r;
+  return r;
+}
+
+function renderCalc() {
+  var r = computeCalc();
+  $("out-melt-each").textContent = fmtMoney(r.meltEach);
+  $("out-melt-total").textContent = fmtMoney(r.meltTotal);
+  $("out-qty-label").textContent = r.qty === null ? "— coins" : (r.qty === 1 ? "1 coin" : fmtNum(r.qty, 0) + " coins");
+  $("out-pure-oz").textContent = r.pureOz === null ? "—" : fmtNum(r.pureOz, 4) + " troy oz";
+  $("out-pure-g").textContent = r.pureG === null ? "—" : fmtNum(r.pureG, 3) + " g";
+  $("out-gross").textContent = r.grossOz === null ? "—" : fmtNum(r.grossG, 3) + " g (" + fmtNum(r.grossOz, 4) + " troy oz)";
+  var missing = [];
+  if (r.spot === null) missing.push("spot price");
+  if (r.weight === null) missing.push("gross weight");
+  if (r.purity === null) missing.push("purity");
+  if (r.qty === null) missing.push("quantity");
+  var src = spotSource(state.metal);
+  var usingLive = src === "live" && r.spot !== null && Math.abs(r.spot - live[state.metal].price) < 0.005;
+  $("out-status").textContent = missing.length ? "Waiting for a valid " + missing.join(", ") + "." :
+    (usingLive ? "Based on the live spot price from Gold API (as of " + fmtTime(live[state.metal].updatedMs) + "). Spot price, not a dealer price." :
+     src !== "example" ? "Based on the spot price you entered." : "Based on an EXAMPLE spot price. Enter today's price for a real figure.");
+  // Rounding note: only for a selected "1 oz" preset whose weight × purity isn't exactly 1 troy oz.
+  var selPreset = PRESETS.find(function (x) { return x.id === $("preset").value; });
+  $("out-rounding-note").hidden = !(selPreset && /, 1 oz\b/.test(selPreset.name) &&
+    r.pureOz !== null && Math.abs(r.pureOz - 1) > 0.0001);
+  // Preset notes + stated/computed fine content (reference only; the melt math is unchanged).
+  $("preset-notes").innerHTML = selPreset ?
+    "<strong>Fine content:</strong> " + esc(trimNum(selPreset.fineContentTroyOz, 6)) + " troy oz of pure metal per coin. " + esc(selPreset.notes) : "";
+  renderMath(r);
+  renderChecker();
+}
+
+function renderMath(r) {
+  var ol = $("math-steps");
+  if (r.meltEach === null) {
+    ol.innerHTML = "<li>Fill in the spot price, gross weight and purity to see the math with your numbers.</li>";
+    return;
+  }
+  var steps = [];
+  /* 6 decimal places for ounces so each displayed step visibly multiplies out to the next. */
+  var upTo = function (n, dp) { return new Intl.NumberFormat(undefined, { maximumFractionDigits: dp }).format(n); };
+  if (r.unit === "g") {
+    steps.push("Gross weight in troy oz = " + upTo(r.weight, 6) + " g ÷ 31.1034768 = <strong>" + fmtNum(r.grossOz, 6) + " troy oz</strong>");
+  } else {
+    steps.push("Gross weight = <strong>" + fmtNum(r.grossOz, 6) + " troy oz</strong> (already in troy ounces)");
+  }
+  steps.push("Pure metal content = " + fmtNum(r.grossOz, 6) + " troy oz × " + upTo(r.purity, 6) + " (purity) = <strong>" + fmtNum(r.pureOz, 6) + " troy oz</strong> (= " + fmtNum(r.pureG, 3) + " g)");
+  steps.push("Melt value per coin = " + fmtNum(r.pureOz, 6) + " troy oz × " + esc(fmtMoney(r.spot)) + " (spot) = <strong>" + esc(fmtMoney(r.meltEach)) + "</strong>");
+  /* Total is shown from the 6-dp ounces (not the rounded per-coin money figure) so it multiplies out exactly. */
+  if (r.qty !== null) steps.push("Total = " + fmtNum(r.pureOz, 6) + " troy oz × " + fmtNum(r.qty, 0) + (r.qty === 1 ? " coin" : " coins") + " × " + esc(fmtMoney(r.spot)) + " = <strong>" + esc(fmtMoney(r.meltTotal)) + "</strong>");
+  ol.innerHTML = steps.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+}
+
+/* ---------- Checker ---------- */
+function checkerSource() { return document.querySelector('input[name="csource"]:checked').value; }
+
+/* Checker's own spot field: follows the live price for the calculator's metal until the user types in it. */
+var cSpotSource = "example";
+function syncCheckerSpot() {
+  if (manualSpotEdited) { cSpotSource = "user"; }
+  else if (liveUsable(state.metal)) { $("c-spot").value = live[state.metal].price.toFixed(2); cSpotSource = "live"; }
+  else { $("c-spot").value = String(EXAMPLE_SPOT.gold); cSpotSource = "example"; }
+  var tag = $("c-spot-tag");
+  tag.textContent = cSpotSource === "live" ? "Live · Gold API (" + state.metal + ")" : (cSpotSource === "user" ? "Your value" : "Example value");
+  tag.classList.toggle("is-live", cSpotSource === "live");
+}
+
+function renderChecker() {
+  syncCheckerSpot();
+  var src = checkerSource();
+  $("csource-calc").hidden = src !== "calc";
+  $("csource-manual").hidden = src !== "manual";
+  document.querySelectorAll(".cur-code").forEach(function (el) { el.textContent = state.currency; });
+
+  var ask = readNumber("ask");
+  var qty = readNumber("c-qty", { integer: true, positive: true });
+  var bid = readNumber("bid");
+  var pureOz, spot;
+  if (src === "calc") {
+    var c = state.calc || {};
+    pureOz = c.pureOz; spot = c.spot;
+    var coinName = $("preset").value === "custom" ? "Custom coin" : $("preset").selectedOptions[0].textContent;
+    $("csource-calc").innerHTML = (pureOz == null || spot == null) ?
+      "The calculator doesn't have a complete coin yet. <a href=\"#calculator\">Finish it in the calculator</a> or choose \"Enter them myself\"." :
+      "<strong>" + esc(coinName) + "</strong>: " + fmtNum(pureOz, 4) + " troy oz of pure " + esc(state.metal) +
+      " per coin, spot price " + esc(fmtMoney(spot)) + ({ live: " <span class=\"example-tag is-live\">Live · Gold API</span>", user: "", example: " <span class=\"example-tag\">Example value</span>" })[spotSource(state.metal)] +
+      ". <a href=\"#calculator\">Change in the calculator</a>.";
+  } else {
+    pureOz = readNumber("c-pure", { positive: true });
+    spot = readNumber("c-spot");
+  }
+  if (pureOz === undefined) pureOz = null;
+  if (spot === undefined) spot = null;
+
+  var melt = (pureOz !== null && spot !== null) ? pureOz * spot : null; // = meltValue(pureOz, 1, spot)
+  var prem = (ask !== null && melt !== null) ? ask - melt : null;
+  var pct = (ask !== null && melt !== null && melt > 0) ? premiumPct(ask, melt) : null;
+  var ppo = (ask !== null && pureOz) ? pricePerPureOz(ask, pureOz) : null;
+
+  $("ck-melt").textContent = fmtMoney(melt);
+  $("ck-prem").textContent = fmtMoney(prem);
+  $("ck-prem-pct").textContent = pct === null ? "—" : (pct > 0 ? "+" : "") + fmtPct(pct);
+  $("ck-ppo").textContent = fmtMoney(ppo);
+  var band = premiumBand(pct);
+  $("ck-band").hidden = !band;
+  if (band) {
+    $("ck-band-label").textContent = band.label;
+    $("ck-band-note").textContent = band.note + " (Illustrative bands chosen by this app's author, not an industry standard.)";
+  }
+  $("ck-qty-label").textContent = qty === null ? "— coins" : (qty === 1 ? "1 coin" : fmtNum(qty, 0) + " coins");
+  $("ck-total").textContent = (ask !== null && qty !== null) ? fmtMoney(ask * qty) : "—";
+  $("ck-total-melt").textContent = (melt !== null && qty !== null) ? fmtMoney(melt * qty) : "—";
+  $("ck-total-prem").textContent = (prem !== null && qty !== null) ? fmtMoney(prem * qty) : "—";
+
+  // Spread (optional)
+  var note = "";
+  if (bid !== null && ask !== null) {
+    $("ck-spread-block").hidden = false;
+    var s = spread(ask, bid);
+    $("ck-spread").textContent = fmtMoney(s.amount);
+    $("ck-spread-pct").textContent = fmtPct(s.pct);
+    $("ck-bid-vs-melt").textContent = melt ? ((bid - melt >= 0 ? "+" : "") + fmtPct(premiumPct(bid, melt))) : "—";
+    if (bid > ask) note += "The buyback price you entered is higher than the asking price, which is unusual. Please double-check both numbers. ";
+    else note += "If you bought at " + fmtMoney(ask) + " and sold straight back, you'd get " + fmtMoney(bid) + ", a difference of " + fmtMoney(s.amount) + " per coin. ";
+  } else {
+    $("ck-spread-block").hidden = true;
+  }
+
+  if (ask === null) note = "Enter the dealer's asking price to see the premium. " + note;
+  else if (melt === null) note = "Add the coin's metal content and a spot price to compare. " + note;
+  else if (pct !== null && pct < 0) note = "The asking price is below the melt value you entered. That's unusual: double-check the spot price, the coin's specifications and the seller. Prices well below melt can be a sign of errors or counterfeits. " + note;
+  else note = "You'd be paying " + fmtMoney(prem) + " above the metal value per coin. Bullion coins usually carry some premium; compare this with several reputable dealers. This premium is neither good nor bad on its own. It depends on the product, quantity, payment method and market conditions. Comparing the same coin at several dealers is the clearest way to put it in context. " + note;
+  if (src === "calc" && spotSource(state.metal) === "example") note += " Reminder: the spot price is still an example value.";
+  else if (src === "manual" && cSpotSource === "example") note += " Reminder: the spot price is still an example value.";
+  if ((src === "calc" && spotSource(state.metal) === "live") || (src === "manual" && cSpotSource === "live")) note += " The spot price is live from Gold API: a spot price, not a dealer price.";
+  $("ck-note").textContent = note.trim();
+}
+var manualSpotEdited = false;
+
+/* ---------- Coin illustrations (simple, original inline SVG) ---------- */
+var COIN_INK = { gold: "#7a560c", silver: "#4f5966", platinum: "#4a5568" };
+var EMBLEMS = {
+  eagle: '<path d="M0,-3 C-4,-9 -11,-11 -19,-10 C-14,-7 -13,-5 -15,-2 C-10,-3 -6,-1 -4,2 L-2,10 L0,7 L2,10 L4,2 C6,-1 10,-3 15,-2 C13,-5 14,-7 19,-10 C11,-11 4,-9 0,-3 Z" fill="INK"/><circle cx="0" cy="-6" r="2.6" fill="INK"/>',
+  leaf: '<path d="M0,-14 L3,-7 L9,-9 L7,-3 L12,-1 L6,3 L7,7 L1,6 L0,13 L-1,6 L-7,7 L-6,3 L-12,-1 L-7,-3 L-9,-9 L-3,-7 Z" fill="INK"/>',
+  star: '<path d="M0,-13 L3.8,-4.2 L13,-4 L5.8,1.8 L8.2,11 L0,5.8 L-8.2,11 L-5.8,1.8 L-13,-4 L-3.8,-4.2 Z" fill="INK"/>',
+  shield: '<path d="M-10,-12 H10 V0 C10,7 5,11 0,13 C-5,11 -10,7 -10,0 Z" fill="none" stroke="INK" stroke-width="2.4"/><path d="M0,-12 V13 M-10,-2 H10" stroke="INK" stroke-width="1.8"/>',
+  lyre: '<path d="M-8,-12 C-12,0 -6,9 0,9 C6,9 12,0 8,-12" fill="none" stroke="INK" stroke-width="2.4" stroke-linecap="round"/><path d="M-3,-7 V8 M0,-8 V9 M3,-7 V8 M-6,-6 H6" stroke="INK" stroke-width="1.3"/><path d="M-4,9 H4 V12 H-4 Z" fill="INK"/>',
+  wreath: '<path d="M-3,12 C-14,8 -16,-4 -9,-12 M3,12 C14,8 16,-4 9,-12" fill="none" stroke="INK" stroke-width="3.2" stroke-dasharray="3.2 1.6" stroke-linecap="round"/><circle cx="0" cy="0" r="2.4" fill="INK"/>'
+};
+/** Build a coin SVG string from our own constant data only (metal, emblem, face label). */
+function coinSVG(metal, emblem, face, cls) {
+  var ink = COIN_INK[metal] || COIN_INK.silver;
+  var fs = face.length > 5 ? 11 : 13;
+  return '<svg class="' + (cls || "") + '" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false">' +
+    '<circle r="58" fill="url(#g-rim-' + metal + ')"/>' +
+    '<circle r="56.5" fill="none" stroke="' + ink + '" stroke-width="3" stroke-dasharray="1 2.2" opacity=".45"/>' +
+    '<circle r="49" fill="url(#g-face-' + metal + ')"/>' +
+    '<circle r="43" fill="none" stroke="' + ink + '" stroke-width="1.3" opacity=".55"/>' +
+    '<circle r="39.5" fill="none" stroke="' + ink + '" stroke-width="1" stroke-dasharray=".6 2.6" stroke-linecap="round" opacity=".6"/>' +
+    '<g transform="translate(0,-9)">' + (EMBLEMS[emblem] || EMBLEMS.star).replace(/INK/g, ink) + '</g>' +
+    '<text y="27" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="' + ink + '" font-family="ui-rounded, system-ui, sans-serif">' + esc(face) + '</text>' +
+    '<path d="M-40,-18 A44,44 0 0 1 14,-42" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>' +
+    '</svg>';
+}
+
+/* ---------- Coin catalog ---------- */
+var catalogFilter = "all";
+var catalogRefs = {};
+function buildCatalog() {
+  var grid = $("coin-grid");
+  grid.innerHTML = "";
+  PRESETS.forEach(function (p, i) {
+    var meta = COIN_CATALOG[p.id];
+    if (!meta) return;
+    var range = ESTIMATE_PREMIUM_RANGES[meta.category];
+    var pureOz = pureContentOz(toTroyOz(p.grossWeightGrams, "g"), p.purity);
+    var li = document.createElement("li");
+    li.className = "coin-card";
+    li.id = "coin-card-" + p.id;
+    li.dataset.metal = p.metal;
+    li.style.setProperty("--i", String(i));
+    li.setAttribute("aria-labelledby", "coin-name-" + p.id);
+    /* Static, app-owned strings only (escaped). Links are added below with DOM APIs. */
+    li.innerHTML =
+      '<div class="coin-art">' + coinSVG(p.metal, meta.emblem, meta.face) + '</div>' +
+      '<div><h3 class="coin-name" id="coin-name-' + p.id + '">' + esc(p.name) + '</h3><span class="coin-tag">' + esc(meta.country) + '</span></div>' +
+      '<p class="coin-specs">' + esc(trimNum(p.grossWeightGrams, 3)) + ' g · ' + esc(trimNum(p.purity, 4)) + ' · ' + esc(fmtNum(pureOz, 4)) + ' troy oz pure ' + esc(p.metal) + '</p>' +
+      '<p class="coin-melt"><span class="k-label">Metal value</span><span class="coin-melt-value" data-ref="melt">—</span><span class="k-caption" data-ref="cap">metal only</span></p>' +
+      '<div class="coin-est">' +
+        (range && range.collector ?
+          '<span class="k-label">Estimated dealer price</span><span class="coin-est-range" style="font-size:1rem">' + esc(range.note) + '</span>' +
+          '<p>Collector prices vary far more than metal value. See the grading services and price guides below.</p>' :
+          '<span class="k-label">Estimated dealer price</span><span class="coin-est-range" data-ref="est">—</span>' +
+          '<span class="illus">estimate, illustrative</span>' +
+          '<p>Dealers set their own prices. Check theirs below.</p>') +
+      '</div>' +
+      '<div><p class="coin-links-label">Check price at</p><ul class="coin-links" data-ref="links"></ul></div>' +
+      '<button type="button" class="btn breakdown" data-breakdown="' + p.id + '">Value breakdown<span class="visually-hidden"> for ' + esc(p.name) + '</span></button>';
+    var ul = li.querySelector('[data-ref="links"]');
+    (COIN_LINKS[p.id] || []).forEach(function (l) {
+      var item = document.createElement("li");
+      var a = document.createElement("a");
+      a.className = "pill-link";
+      a.href = l.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.appendChild(document.createTextNode(l.label));
+      var arr = document.createElement("span"); arr.className = "arr"; arr.setAttribute("aria-hidden", "true"); arr.textContent = "↗";
+      a.appendChild(arr);
+      var sr = document.createElement("span"); sr.className = "visually-hidden"; sr.textContent = " (" + p.name + ", opens in a new tab)";
+      a.appendChild(sr);
+      item.appendChild(a);
+      ul.appendChild(item);
+    });
+    grid.appendChild(li);
+    catalogRefs[p.id] = { card: li, melt: li.querySelector('[data-ref="melt"]'), cap: li.querySelector('[data-ref="cap"]'), est: li.querySelector('[data-ref="est"]'), preset: p, meta: meta, range: range, pureOz: pureOz };
+  });
+  $("hero-art").innerHTML = coinSVG("gold", "eagle", "1 oz", "c1") + coinSVG("silver", "leaf", "1 oz", "c2");
+}
+
+function fmtEstimate(n, metal) {
+  var r = roundEstimate(n, metal);
+  if (!isFinite(r.value)) return "—";
+  try { return new Intl.NumberFormat(undefined, { style: "currency", currency: state.currency, minimumFractionDigits: r.decimals, maximumFractionDigits: r.decimals }).format(r.value); }
+  catch (e) { return fmtMoney(r.value); }
+}
+
+function renderCatalog() {
+  var shown = 0;
+  Object.keys(catalogRefs).forEach(function (id) {
+    var c = catalogRefs[id], p = c.preset;
+    var visible = coinMatchesFilter({ metal: p.metal, region: c.meta.region, pre1965: c.meta.pre1965 }, catalogFilter);
+    c.card.hidden = !visible;
+    if (visible) shown++;
+    var spot = effectiveSpot(p.metal);
+    var melt = spot === null ? null : meltValue(toTroyOz(p.grossWeightGrams, "g"), p.purity, spot);
+    setText(c.melt, fmtMoney(melt));
+    var src = spotSource(p.metal);
+    setText(c.cap, "metal only · " + (src === "live" ? "live spot" : src === "user" ? "your spot price" : "example spot price"));
+    if (c.est) {
+      var est = estimateRange(melt, c.range);
+      setText(c.est, est ? fmtEstimate(est.low, p.metal) + " – " + fmtEstimate(est.high, p.metal) : "—");
+    }
+  });
+  var parts = METALS.map(function (m) {
+    var s = spotSource(m);
+    return m.charAt(0).toUpperCase() + m.slice(1) + ": " + (s === "live" ? "live" : s === "user" ? "your price" : "example value");
+  });
+  setText($("catalog-meta"), "Showing " + shown + (shown === 1 ? " coin" : " coins") + ". Spot prices used: " + parts.join(" · ") + ".");
+}
+
+function showBreakdown(id) {
+  var p = PRESETS.find(function (x) { return x.id === id; });
+  if (!p) return;
+  $("preset").value = id;
+  applyPreset(id); /* selects the metal and fills the spot field from live or your own price */
+  var pure = pureContentOz(toTroyOz(p.grossWeightGrams, "g"), p.purity);
+  document.querySelector('input[name="csource"][value="calc"]').checked = true;
+  $("c-pure").value = trimNum(pure, 6);
+  renderCalc();
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("calculator").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  $("calc-h").focus({ preventScroll: true });
+}
+
+/* ---------- Live spot ticker ---------- */
+function renderTicker() {
+  var now = Date.now();
+  METALS.forEach(function (m) {
+    setText($("tick-" + m + "-price"), live[m] ? fmtUSD(live[m].price) : "—");
+    var s = spotSource(m);
+    setText($("tick-" + m + "-mode"), s === "live" ? "Live" : state.spotMode[m] === "manual" ? "Using my price" : "Live unavailable");
+    var radio = document.querySelector('input[name="spotmode-' + m + '"][value="' + state.spotMode[m] + '"]');
+    if (radio && !radio.checked) radio.checked = true;
+    var tag = $("manual-spot-" + m + "-tag");
+    setText(tag, state.spotEdited[m] ? "Your value" : "Example value");
+  });
+  var loaded = METALS.filter(function (m) { return live[m]; });
+  var status = $("live-status"), cls, txt;
+  if (!loaded.length) {
+    cls = liveMeta.loading ? "" : "error";
+    txt = liveMeta.loading ? "Loading live prices…" : "Live prices unavailable";
+    setText($("spot-asof"), "as of —");
+  } else {
+    var oldest = Math.min.apply(null, loaded.map(function (m) { return live[m].updatedMs; }));
+    cls = spotFreshness(oldest, now);
+    txt = cls === "live" ? "Live" : cls === "delayed" ? "Delayed" : "Stale (over 15 minutes old)";
+    setText($("spot-asof"), "as of " + fmtTime(oldest));
+  }
+  status.className = "status " + cls;
+  setText($("live-status-text"), txt);
+
+  var fb = $("spot-fallback");
+  var failed = liveMeta.failed;
+  if (!liveMeta.loading && failed.length) {
+    var never = failed.filter(function (m) { return !live[m]; });
+    fb.hidden = false;
+    setText(fb, never.length ?
+      "Couldn't load live prices" + (never.length < 3 ? " for " + never.join(" and ") : "") + ". Using the spot price you entered (until you enter one, an example value: Example only, enter today's spot price). We'll try again in about a minute." :
+      "Couldn't refresh live prices just now. Showing the last prices loaded; check the time above. We'll try again in about a minute.");
+  } else fb.hidden = true;
+
+  var cn = $("spot-currency-note");
+  cn.hidden = state.currency === "USD";
+  if (!cn.hidden) setText(cn, "Live prices are in US dollars, and this app doesn't convert currencies. With " + state.currency +
+    " selected, the app uses your own spot prices. Choose \"Live or my own price\" and enter today's spot price in " + state.currency + ".");
+}
+
+/* ---------- Live spot fetching (the app's only network request) ---------- */
+var refreshTimer = null, statusTimer = null, spotInFlight = false;
+function fetchQuote(metal) {
+  var symbol = SPOT_API.symbols[metal];
+  if (typeof fetch !== "function" || typeof AbortController !== "function") return Promise.reject(new Error("fetch unavailable"));
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, SPOT_API.timeoutMs);
+  return fetch(SPOT_API.base + symbol, { signal: ctrl.signal, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", mode: "cors" })
+    .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+    .then(function (data) {
+      var q = validateSpotQuote(data, symbol, Date.now());
+      if (!q) throw new Error("Invalid data");
+      return q;
+    })
+    .finally(function () { clearTimeout(timer); });
+}
+function refreshSpot() {
+  if (spotInFlight) return;
+  spotInFlight = true;
+  clearTimeout(refreshTimer);
+  var failed = [];
+  /* Sequential, not simultaneous: gold, then silver, then platinum. */
+  METALS.reduce(function (chain, m) {
+    return chain.then(function () {
+      return fetchQuote(m).then(function (q) { live[m] = { price: q.price, updatedMs: q.updatedMs, fetchedMs: Date.now() }; },
+                                function () { failed.push(m); });
+    });
+  }, Promise.resolve()).then(function () {
+    liveMeta.loading = false; liveMeta.failed = failed; liveMeta.lastAttemptMs = Date.now();
+    spotInFlight = false;
+    onSpotChanged();
+    scheduleRefresh();
+  });
+}
+function scheduleRefresh() {
+  clearTimeout(refreshTimer);
+  if (document.hidden) return;
+  refreshTimer = setTimeout(refreshSpot, SPOT_API.refreshMs);
+}
+function startStatusTimer() { clearInterval(statusTimer); statusTimer = setInterval(renderTicker, 30 * 1000); }
+
+/** Re-sync every view after live data, a spot mode, or a manual spot price changes. */
+function onSpotChanged() {
+  if (spotSource(state.metal) === "live" && document.activeElement !== $("spot")) $("spot").value = spotInputValue(state.metal);
+  updateSpotTag();
+  renderTicker();
+  renderCatalog();
+  renderCalc(); /* also re-renders the checker */
+}
+
+function initSpotControls() {
+  METALS.forEach(function (m) {
+    $("manual-spot-" + m).value = state.spot[m];
+    document.querySelectorAll('input[name="spotmode-' + m + '"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        state.spotMode[m] = this.value;
+        if (m === state.metal) setMetal(m);
+        onSpotChanged();
+      });
+    });
+    $("manual-spot-" + m).addEventListener("input", function () {
+      state.spot[m] = this.value; state.spotEdited[m] = true; state.spotMode[m] = "manual";
+      readNumber("manual-spot-" + m, { requiredMsg: "Enter a spot price, or switch back to Live." });
+      if (m === state.metal) setMetal(m);
+      onSpotChanged();
+    });
+  });
+  $("spot-settings-toggle").addEventListener("click", function () {
+    var open = $("spot-settings").hidden;
+    $("spot-settings").hidden = !open;
+    this.setAttribute("aria-expanded", String(open));
+    $("ticker-box").classList.toggle("expanded", open);
+  });
+  $("spot-use-live").addEventListener("click", function () {
+    state.spotMode[state.metal] = "live";
+    setMetal(state.metal);
+    onSpotChanged();
+    $("spot").focus();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { clearTimeout(refreshTimer); clearInterval(statusTimer); }
+    else { renderTicker(); startStatusTimer(); refreshSpot(); }
+  });
+}
+
+/* ---------- Collector demo ---------- */
+var DEMO_MELT = 20; /* hypothetical melt value in the selected currency, illustration only */
+function renderDemo() {
+  var g = Number($("demo-grade").value);
+  var rare = $("demo-rare").checked;
+  var v = hypotheticalCoinValue(DEMO_MELT, g, rare);
+  $("demo-melt").textContent = fmtMoney(DEMO_MELT);
+  $("demo-grade-out").textContent = g;
+  $("demo-grade-name").textContent = sheldonName(g);
+  $("demo-value").textContent = fmtMoney(v);
+  var mult = v / DEMO_MELT;
+  $("demo-mult").textContent = "About " + trimNum(mult, mult < 10 ? 1 : 0) + "× its melt value. Melt is " + trimNum(DEMO_MELT / v * 100, 1) + "% of this hypothetical value.";
+  $("demo-bar-melt").style.flex = String(DEMO_MELT);
+  $("demo-bar-coll").style.flex = String(v - DEMO_MELT);
+  $("demo-bar-melt").textContent = DEMO_MELT / v > 0.15 ? "Melt" : "";
+  $("demo-bar-coll").textContent = (v - DEMO_MELT) / v > 0.25 ? "Premium + collector" : "";
+  $("demo-bar").setAttribute("aria-label", "Melt value makes up " + trimNum(DEMO_MELT / v * 100, 1) + "% of the hypothetical value.");
+}
+
+/* ---------- Term tooltips ---------- */
+var currentTermBtn = null;
+function openTerm(btn) {
+  var g = GLOSSARY.find(function (x) { return x.id === btn.dataset.term; });
+  if (!g) return;
+  var pop = $("term-pop");
+  if (currentTermBtn === btn && !pop.hidden) { closeTerm(); return; }
+  if (currentTermBtn) currentTermBtn.setAttribute("aria-expanded", "false");
+  $("term-pop-title").textContent = g.term;
+  $("term-pop-body").textContent = g.def;
+  $("term-pop-link").onclick = function () { $("gloss-search").value = ""; renderGlossary(); closeTerm(false); setTimeout(function () { var el = $("g-" + g.id); if (el) el.scrollIntoView(); }, 0); };
+  pop.hidden = false;
+  var r = btn.getBoundingClientRect();
+  var w = pop.offsetWidth;
+  var left = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - w - 12);
+  pop.style.left = Math.max(window.scrollX + 12, left) + "px";
+  pop.style.top = (window.scrollY + r.bottom + 6) + "px";
+  btn.setAttribute("aria-expanded", "true");
+  currentTermBtn = btn;
+}
+function closeTerm(returnFocus) {
+  var pop = $("term-pop");
+  if (pop.hidden) return;
+  pop.hidden = true;
+  if (currentTermBtn) {
+    currentTermBtn.setAttribute("aria-expanded", "false");
+    if (returnFocus !== false) currentTermBtn.focus();
+  }
+  currentTermBtn = null;
+}
+
+/* ---------- Glossary ---------- */
+function renderGlossary() {
+  var q = $("gloss-search").value.trim().toLowerCase();
+  var items = GLOSSARY.slice().sort(function (a, b) { return a.term.localeCompare(b.term); })
+    .filter(function (g) { return !q || g.term.toLowerCase().indexOf(q) >= 0 || g.def.toLowerCase().indexOf(q) >= 0; });
+  var hl = function (text) {
+    var t = esc(text);
+    if (!q) return t;
+    var re = new RegExp("(" + esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+    return t.replace(re, "<mark>$1</mark>");
+  };
+  $("gloss-list").innerHTML = items.map(function (g) {
+    return '<div id="g-' + g.id + '"><dt>' + hl(g.term) + "</dt><dd>" + hl(g.def) + "</dd></div>";
+  }).join("");
+  $("gloss-count").textContent = items.length === GLOSSARY.length ? GLOSSARY.length + " terms" :
+    (items.length ? items.length + " of " + GLOSSARY.length + " terms match" : "No terms match \"" + q + "\". Try a shorter word.");
+}
+
+/* ---------- Quiz ---------- */
+var STORE_KEY = "coinSense.quiz.v1";
+var quiz = { step: 0, answers: {}, done: false };
+function saveQuiz() { try { localStorage.setItem(STORE_KEY, JSON.stringify(quiz)); } catch (e) { /* storage may be unavailable */ } }
+function loadQuiz() {
+  try { var s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && typeof s === "object" && s.answers) { quiz = { step: Math.min(Math.max(0, s.step | 0), QUIZ.length - 1), answers: s.answers, done: !!s.done }; } }
+  catch (e) { /* ignore */ }
+}
+function clearQuiz() {
+  try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+  quiz = { step: 0, answers: {}, done: false };
+  $("quiz-results").hidden = true; $("quiz-card").hidden = false;
+  renderQuiz();
+  $("quiz-step-label").textContent = "Your answers have been cleared. Question 1 of " + QUIZ.length + ".";
+  var first = $("quiz-options").querySelector("input");
+  if (first) first.focus();
+}
+
+function renderQuiz() {
+  var q = QUIZ[quiz.step];
+  var n = QUIZ.length;
+  $("quiz-progress").setAttribute("aria-valuenow", String(quiz.step + 1));
+  $("quiz-progress").setAttribute("aria-valuetext", "Question " + (quiz.step + 1) + " of " + n);
+  $("quiz-progress-bar").style.width = ((quiz.step + 1) / n * 100) + "%";
+  $("quiz-step-label").textContent = "Question " + (quiz.step + 1) + " of " + n + (q.knowledge ? " (optional)" : "");
+  $("quiz-question").textContent = q.q;
+  $("quiz-q-hint").textContent = q.hint || "";
+  var cur = quiz.answers[q.id];
+  $("quiz-options").innerHTML = q.options.map(function (o, i) {
+    return '<label class="option"><input type="radio" name="qopt" value="' + esc(o[0]) + '"' + (cur === o[0] ? " checked" : "") + "> " + esc(o[1]) + "</label>";
+  }).join("");
+  renderFeedback();
+  $("quiz-back").disabled = quiz.step === 0;
+  var last = quiz.step === n - 1;
+  $("quiz-next").textContent = last ? "See my tips" : (q.knowledge && cur === undefined ? "Skip →" : "Next →");
+  $("quiz-next").disabled = !q.knowledge && cur === undefined;
+}
+function renderFeedback() {
+  var q = QUIZ[quiz.step], fb = $("quiz-feedback"), a = quiz.answers[q.id];
+  fb.className = "feedback"; fb.textContent = "";
+  if (!q.knowledge || a === undefined) return;
+  var ok = a === q.correct;
+  fb.className = "feedback " + (ok ? "ok" : "no");
+  fb.textContent = ok ? q.feedback.ok : q.feedback.no;
+}
+function showResults(noFocus) {
+  quiz.done = true; saveQuiz();
+  var tips = selectTips(quiz.answers);
+  var groups = {};
+  tips.forEach(function (t) { var g = TIPS[t.id].group; (groups[g] = groups[g] || []).push(t); });
+  $("tips-out").innerHTML = Object.keys(groups).map(function (g) {
+    return '<div class="tip-group"><h3>' + esc(g) + "</h3>" + groups[g].map(function (t) {
+      var tip = TIPS[t.id];
+      return '<div class="tip"><h4>' + esc(tip.title) + "</h4><p>" + esc(tip.body) + '</p><p><a href="' + tip.link + '">' + esc(tip.linkText) + ' →</a>' +
+        (tip.link2 ? ' · <a href="' + tip.link2 + '">' + esc(tip.link2Text) + ' →</a>' : "") + '</p><p class="why">Why this tip: ' + esc(t.why) + "</p></div>";
+    }).join("") + "</div>";
+  }).join("");
+  $("quiz-card").hidden = true;
+  $("quiz-results").hidden = false;
+  if (!noFocus) $("quiz-results").focus();
+}
+
+/* ---------- Wiring ---------- */
+function init() {
+  // Theme
+  var themeBtn = $("theme-toggle");
+  /* Soft dark theme by default; the toggle switches to the warm light mode. */
+  var setTheme = function (dark) {
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    themeBtn.title = dark ? "Switch to light (warm) mode" : "Switch to dark mode";
+  };
+  setTheme(true);
+  themeBtn.addEventListener("click", function () { setTheme(document.documentElement.getAttribute("data-theme") !== "dark"); });
+
+  // Mobile nav
+  var navBtn = $("nav-toggle"), navLinks = $("nav-links");
+  navBtn.addEventListener("click", function () {
+    var open = !navLinks.classList.contains("open");
+    navLinks.classList.toggle("open", open); navBtn.setAttribute("aria-expanded", String(open));
+  });
+  navLinks.addEventListener("click", function (e) { if (e.target.tagName === "A") { navLinks.classList.remove("open"); navBtn.setAttribute("aria-expanded", "false"); } });
+
+  // Calculator
+  fillPresetSelect();
+  $("preset").value = "age1";
+  applyPreset("age1");
+  $("currency").addEventListener("change", function () { state.currency = this.value; setMetal(state.metal); onSpotChanged(); renderDemo(); });
+  document.querySelectorAll('input[name="metal"]').forEach(function (r) {
+    r.addEventListener("change", function () { setMetal(this.value); checkPresetMatch(); renderCalc(); });
+  });
+  $("spot").addEventListener("input", function () {
+    /* Typing here overrides the live price for this metal ("My own price"). */
+    state.spot[state.metal] = this.value; state.spotEdited[state.metal] = true; state.spotMode[state.metal] = "manual";
+    $("manual-spot-" + state.metal).value = this.value;
+    updateSpotTag(); renderCalc(); renderCatalog(); renderTicker();
+  });
+  $("preset").addEventListener("change", function () { if (this.value !== "custom") applyPreset(this.value); renderCalc(); });
+  $("try-22k").addEventListener("click", function () { $("preset").value = "age1"; applyPreset("age1"); renderCalc(); $("calc-results").scrollIntoView({ block: "nearest" }); });
+  $("weight").addEventListener("input", function () { checkPresetMatch(); renderCalc(); });
+  $("purity").addEventListener("input", function () { checkPresetMatch(); renderCalc(); });
+  $("purity-mode").addEventListener("change", function () {
+    // Re-express the current value in the newly chosen form if it parses cleanly.
+    var raw = $("purity").value;
+    var plain = parseNum(raw);
+    var prevMode = this.dataset.prev || "decimal";
+    var p = parsePurity(raw, prevMode);
+    if (p.value !== undefined) $("purity").value = formatPurity(p.value, this.value).replace(/[%k]$/, "");
+    else if (plain === null) { /* empty: nothing to convert */ }
+    this.dataset.prev = this.value;
+    checkPresetMatch(); renderCalc();
+  });
+  $("purity-mode").dataset.prev = "decimal";
+  $("qty").addEventListener("input", renderCalc);
+  document.querySelectorAll('input[name="wunit"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      var v = parseNum($("weight").value);
+      var newUnit = this.value;
+      if (v !== null && !isNaN(v) && v >= 0) {
+        $("weight").value = newUnit === "g" ? trimNum(troyOzToGrams(v), 4) : trimNum(toTroyOz(v, "g"), 6);
+        // Keep exact preset grams when switching back to grams.
+        var p = PRESETS.find(function (x) { return x.id === $("preset").value; });
+        if (p && newUnit === "g") $("weight").value = String(p.grossWeightGrams);
+      }
+      state.unit = newUnit;
+      renderCalc();
+    });
+  });
+  $("math-toggle").addEventListener("click", function () {
+    var box = $("math-box"), open = box.hidden;
+    box.hidden = !open; this.setAttribute("aria-expanded", String(open));
+    this.textContent = open ? "Hide the math" : "Show the math";
+  });
+
+  // Checker
+  $("c-spot").value = String(EXAMPLE_SPOT.gold);
+  $("c-pure").value = "1";
+  ["ask", "c-pure", "c-qty", "bid"].forEach(function (id) { $(id).addEventListener("input", renderChecker); });
+  $("c-spot").addEventListener("input", function () { manualSpotEdited = true; renderChecker(); });
+  document.querySelectorAll('input[name="csource"]').forEach(function (r) { r.addEventListener("change", renderChecker); });
+
+  // Collector demo
+  $("demo-grade").addEventListener("input", renderDemo);
+  $("demo-rare").addEventListener("change", renderDemo);
+
+  // Term tooltips
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest(".term");
+    if (t) { e.preventDefault(); openTerm(t); return; }
+    if (!e.target.closest("#term-pop")) closeTerm(false);
+  });
+  document.querySelectorAll(".term").forEach(function (b) { b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "term-pop"); });
+  $("term-pop-close").addEventListener("click", function () { closeTerm(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeTerm(); if (navLinks.classList.contains("open")) { navLinks.classList.remove("open"); navBtn.setAttribute("aria-expanded", "false"); navBtn.focus(); } }
+  });
+  window.addEventListener("resize", function () { closeTerm(false); });
+
+  // Glossary
+  $("gloss-search").addEventListener("input", renderGlossary);
+  renderGlossary();
+
+  // Quiz
+  loadQuiz();
+  $("quiz-options").addEventListener("change", function (e) {
+    if (e.target.name !== "qopt") return;
+    quiz.answers[QUIZ[quiz.step].id] = e.target.value; saveQuiz();
+    renderFeedback();
+    var q = QUIZ[quiz.step];
+    $("quiz-next").disabled = false;
+    if (q.knowledge && quiz.step !== QUIZ.length - 1) $("quiz-next").textContent = "Next →";
+  });
+  $("quiz-next").addEventListener("click", function () {
+    if (quiz.step < QUIZ.length - 1) { quiz.step++; saveQuiz(); renderQuiz(); var f = $("quiz-options").querySelector("input"); if (f) f.focus(); }
+    else showResults();
+  });
+  $("quiz-back").addEventListener("click", function () { if (quiz.step > 0) { quiz.step--; saveQuiz(); renderQuiz(); var f = $("quiz-options").querySelector("input"); if (f) f.focus(); } });
+  $("quiz-retake").addEventListener("click", function () { quiz = { step: 0, answers: {}, done: false }; saveQuiz(); $("quiz-results").hidden = true; $("quiz-card").hidden = false; renderQuiz(); $("quiz-options").querySelector("input").focus(); });
+  $("quiz-clear").addEventListener("click", clearQuiz);
+  $("quiz-clear-2").addEventListener("click", clearQuiz);
+  $("quiz-print").addEventListener("click", function () { document.body.classList.add("print-tips"); window.print(); });
+  window.addEventListener("afterprint", function () { document.body.classList.remove("print-tips"); });
+  renderQuiz();
+  if (quiz.done) { showResults(true); }
+
+  renderCalc();
+  renderDemo();
+
+  // Catalog
+  buildCatalog();
+  $("catalog-filters").addEventListener("click", function (e) {
+    var b = e.target.closest(".filter");
+    if (!b) return;
+    catalogFilter = b.dataset.filter;
+    this.querySelectorAll(".filter").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    renderCatalog();
+  });
+  $("coin-grid").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-breakdown]");
+    if (b) showBreakdown(b.dataset.breakdown);
+  });
+
+  // Live spot prices (fall back to manual/example values until, or unless, they load)
+  initSpotControls();
+  renderTicker();
+  renderCatalog();
+  refreshSpot();
+  startStatusTimer();
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
